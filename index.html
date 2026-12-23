@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dịch tễ học Nâng cao &amp; Dịch tễ học Thực địa Trung hạn (Vietnam FETP &amp; ĐH Y Hà Nội)</title>
+<style>
+  :root {
+    --bg: #f4f7fa;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --navy: #0f2942;
+    --navy-light: #1a3f63;
+    --teal: #0d9488;
+    --teal-bg: #f0fdfa;
+    --teal-border: #99f6e4;
+    --orange: #ea580c;
+    --orange-bg: #fff7ed;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --purple: #7c3aed;
+    --purple-bg: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --shadow: 0 1px 3px rgba(15, 41, 66, 0.08), 0 1px 2px rgba(15, 41, 66, 0.04);
+    --radius: 12px;
+  }
+  html.dark {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --teal-bg: rgba(13, 148, 136, 0.14);
+    --teal-border: rgba(45, 212, 191, 0.35);
+    --orange-bg: rgba(234, 88, 12, 0.14);
+    --amber-bg: rgba(217, 119, 6, 0.14);
+    --amber-border: rgba(251, 191, 36, 0.35);
+    --red-bg: rgba(220, 38, 38, 0.14);
+    --red-border: rgba(248, 113, 113, 0.35);
+    --purple-bg: rgba(124, 58, 237, 0.16);
+    --purple-border: rgba(167, 139, 250, 0.35);
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input, select { font-family: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+  input:focus, select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+  /* Layout */
+  .app-shell { display: flex; min-height: 100vh; }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 290px;
+    background: var(--navy); color: #e2e8f0;
+    display: flex; flex-direction: column; z-index: 40;
+    transition: transform 0.25s ease; box-shadow: 2px 0 12px rgba(0,0,0,0.18);
+  }
+  .sidebar-header { padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #ea580c, #f59e0b); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff; flex-shrink: 0; }
+  .brand-title { font-weight: 800; font-size: 13.5px; color: #fff; line-height: 1.2; }
+  .brand-sub { font-size: 11px; color: #5eead4; margin-top: 2px; }
+  .sidebar-progress { padding: 12px 16px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 12px; }
+  .prog-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .prog-track { height: 7px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #14b8a6, #f97316); transition: width 0.3s ease; }
+  .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px; }
+  .nav-section-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; padding: 8px 8px 4px; }
+  .nav-btn {
+    width: 100%; text-align: left; padding: 9px 10px; border-radius: 9px;
+    display: flex; align-items: center; gap: 9px; font-size: 13px; color: #cbd5e1;
+    transition: background 0.15s, color 0.15s; margin-bottom: 3px;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-btn.active { background: var(--orange); color: #fff; font-weight: 700; }
+  .nav-btn.active-teal { background: var(--teal); color: #fff; font-weight: 700; }
+  .nav-badge { width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+  .nav-badge.done { background: rgba(20, 184, 166, 0.35); color: #5eead4; }
+  .nav-meta { margin-left: auto; font-size: 11px; opacity: 0.85; white-space: nowrap; }
+  .sidebar-footer { padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 10.5px; color: #94a3b8; line-height: 1.4; }
+
+  .main-wrap { margin-left: 290px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 10px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .menu-toggle { display: none; padding: 8px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
+  .search-box { position: relative; flex: 1; max-width: 420px; }
+  .search-box input { width: 100%; padding: 8px 12px 8px 34px; font-size: 13px; background: var(--surface-2); }
+  .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+  .search-dropdown {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); max-height: 320px; overflow-y: auto; z-index: 50; display: none;
+  }
+  .search-dropdown.open { display: block; }
+  .search-item { width: 100%; text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 12.5px; display: block; }
+  .search-item:hover { background: var(--surface-2); }
+  .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .icon-btn { padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+  .icon-btn:hover { border-color: var(--teal); }
+
+  .viewport { padding: 24px; max-width: 1060px; width: 100%; margin: 0 auto; flex: 1; }
+
+  /* Cards & Boxes */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+  .hero-banner { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: #fff; border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .hero-tag { display: inline-block; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+  .hero-title { font-size: 22px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+  .hero-sub { font-size: 13px; color: #99f6e4; }
+
+  .box-core { background: var(--teal-bg); border: 1px solid var(--teal-border); border-left: 4px solid var(--teal); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .box-note { background: var(--amber-bg); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .box-avoid { background: var(--red-bg); border: 1px solid var(--red-border); border-left: 4px solid var(--red); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .box-adv { background: var(--purple-bg); border: 1px solid var(--purple-border); border-left: 4px solid var(--purple); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .formula-box { background: var(--surface-2); border-left: 4px solid var(--teal); padding: 12px 14px; border-radius: 8px; margin: 10px 0; font-size: 14px; overflow-x: auto; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.92em; line-height: 1.15; }
+  .frac .num { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+  .frac .den { padding: 2px 4px 0; }
+
+  /* Tabs & Buttons */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; background: var(--surface-2); padding: 6px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 18px; }
+  .tab-btn { flex: 1; min-width: 140px; padding: 9px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; }
+  .tab-btn.active { background: var(--surface); color: var(--navy); box-shadow: var(--shadow); }
+  html.dark .tab-btn.active { color: #5eead4; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; transition: all 0.15s; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-orange { background: var(--orange); color: #fff; }
+  .btn-orange:hover { filter: brightness(1.08); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--teal); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+  /* Grids & Tables */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  table.epi-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
+  table.epi-table th, table.epi-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  table.epi-table th { background: var(--navy); color: #fff; font-weight: 600; }
+  html.dark table.epi-table th { background: #1e293b; }
+  table.epi-table tr:nth-child(even) td { background: var(--surface-2); }
+  .table-wrap { overflow-x: auto; }
+
+  /* Typography inside lessons */
+  .prose h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  html.dark .prose h3 { color: #5eead4; }
+  .prose h4 { font-size: 14.5px; font-weight: 700; margin: 10px 0 6px; }
+  .prose ul, .prose ol { padding-left: 20px; margin: 6px 0; }
+  .prose li { margin-bottom: 5px; }
+  .prose p { margin-bottom: 8px; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .badge-advanced { background: #dbeafe; color: #1d4ed8; }
+  .badge-upper { background: #ffedd5; color: #c2410c; }
+  .badge-expert { background: #f3e8ff; color: #7e22ce; }
+  html.dark .badge-advanced { background: rgba(59,130,246,0.22); color: #93c5fd; }
+  html.dark .badge-upper { background: rgba(249,115,22,0.22); color: #fdba74; }
+  html.dark .badge-expert { background: rgba(168,85,247,0.25); color: #d8b4fe; }
+
+  /* Quiz UI */
+  .quiz-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted); }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  html.dark .pill.active { background: var(--teal); border-color: var(--teal); }
+  .q-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .q-text { font-weight: 700; font-size: 15px; margin-bottom: 12px; line-height: 1.5; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 10px 13px; border-radius: 9px;
+    border: 1.5px solid var(--border); margin-bottom: 8px; font-size: 14px;
+    display: flex; align-items: flex-start; gap: 10px; transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--surface-2); }
+  .opt-btn.selected { border-color: var(--orange); background: var(--orange-bg); font-weight: 600; }
+  .opt-btn.correct { border-color: var(--teal); background: var(--teal-bg); font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+  .explain-box { margin-top: 10px; padding: 12px 14px; border-radius: 9px; font-size: 13.5px; border: 1px solid var(--border); background: var(--surface-2); }
+  .explain-box.ok { border-color: var(--teal-border); background: var(--teal-bg); }
+  .explain-box.err { border-color: var(--red-border); background: var(--red-bg); }
+
+  /* Exam Navigator Grid */
+  .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin-top: 10px; }
+  .nav-cell { height: 34px; border-radius: 7px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2); }
+  .nav-cell.answered { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .nav-cell.flagged { outline: 2px solid var(--amber); }
+  .nav-cell.ok { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .nav-cell.err { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* Bar chart for Dashboard */
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+  .bar-label { width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .bar-track { flex: 1; height: 14px; background: var(--surface-2); border-radius: 99px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--orange)); border-radius: 99px; transition: width 0.35s ease; }
+  .bar-val { width: 54px; text-align: right; font-weight: 700; font-size: 12px; }
+
+  /* Toast */
+  #toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast { background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; border-left: 4px solid var(--teal); box-shadow: 0 6px 20px rgba(0,0,0,0.22); pointer-events: auto; }
+  .toast.warn { border-left-color: var(--amber); }
+
+  /* Backdrop */
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 35; }
+  .backdrop.open { display: block; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main-wrap { margin-left: 0; }
+    .menu-toggle { display: inline-flex; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .bar-label { width: 130px; }
+    .viewport { padding: 14px; }
+  }
+  @media print {
+    .sidebar, .topbar, .no-print, .tabs, .backdrop { display: none !important; }
+    .main-wrap { margin-left: 0 !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast-wrap"></div>
+<div id="backdrop" class="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-logo">FETP</div>
+        <div>
+          <div class="brand-title">DỊCH TỄ HỌC NÂNG CAO</div>
+          <div class="brand-sub">Vietnam FETP &amp; ĐH Y Hà Nội</div>
+        </div>
+      </div>
+      <button class="menu-toggle" style="color:#fff;background:rgba(255,255,255,0.1);border:none;" onclick="toggleSidebar(false)" aria-label="Đóng menu">✕</button>
+    </div>
+
+    <div class="sidebar-progress">
+      <div class="prog-row">
+        <span>Tiến độ 10 bài</span>
+        <strong id="sb-lesson-prog" style="color:#5eead4;">0/10 (0%)</strong>
+      </div>
+      <div class="prog-track"><div id="sb-prog-fill" class="prog-fill" style="width:0%"></div></div>
+      <div class="prog-row" style="margin-top:7px;margin-bottom:0;color:#cbd5e1;">
+        <span>Trắc nghiệm đúng:</span>
+        <strong id="sb-quiz-prog" style="color:#fbbf24;">0/120</strong>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Tổng quan</div>
+      <button id="nav-dashboard" class="nav-btn" onclick="openView('dashboard')">
+        <span class="nav-badge">📊</span><span>Tổng quan &amp; Tiến độ</span>
+      </button>
+
+      <div class="nav-section-title">10 Bài học chuyên sâu</div>
+      <div id="sb-lesson-list"></div>
+
+      <div class="nav-section-title">Luyện thi &amp; Thực hành</div>
+      <button id="nav-exam" class="nav-btn" onclick="openView('exam')">
+        <span class="nav-badge">🎯</span><span>Ngân hàng 120 câu &amp; Thi thử</span>
+      </button>
+      <button id="nav-lab" class="nav-btn" onclick="openView('lab')">
+        <span class="nav-badge">🧮</span><span>Phòng Lab Tính toán (3-trong-1)</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      Nguồn chuẩn: Vietnam FETP Intermediate, ĐH Y Hà Nội, WHO Basic Epidemiology (2nd), US CDC Field Epi Manual (4th), ĐH Y Dược Huế, TT 17/2019/TT-BYT, Lưu Ngọc Hoạt, Nguyễn Văn Tuấn.
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrap">
+    <header class="topbar no-print">
+      <div class="topbar-left">
+        <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Mở menu">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="global-search" type="text" placeholder="Tìm nhanh trong 10 bài học &amp; 120 câu trắc nghiệm..." oninput="handleSearch(this.value)" />
+          <div id="search-dropdown" class="search-dropdown"></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="window.print()" title="In bài học">🖨️ <span class="hide-sm">In</span></button>
+        <button id="theme-toggle" class="icon-btn" onclick="toggleTheme()" title="Sáng / Tối">🌙</button>
+      </div>
+    </header>
+
+    <main id="viewport" class="viewport"></main>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. STATE & UTILITIES
+// ============================================================================
+const STORAGE_KEY = 'fetp_hmu_120q_v2';
+let state = {
+  view: 'dashboard', // 'dashboard' | 'lesson' | 'exam' | 'lab'
+  lessonId: 1,
+  lessonTab: 'theory', // 'theory' | 'notes' | 'quiz' | 'practice'
+  quizFilter: 'all', // 'all' | 'advanced' | 'upper' | 'expert' | 'unmastered'
+  quizMode: 'practice', // 'practice' | 'test'
+  lessonTestSubmitted: {}, // { lessonId: true }
+  completedLessons: [],
+  answers: {}, // { 'L1Q1': 2 }
+  bookmarks: [], // ['L1Q1', ...]
+  dark: false
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+  applyTheme();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSidebar();
+}
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', !!state.dark);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = state.dark ? '☀️' : '🌙';
+}
+function toggleTheme() { state.dark = !state.dark; applyTheme(); saveState(); }
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('open', open);
+}
+function toast(msg, type = 'info') {
+  const wrap = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'warn' ? ' warn' : '');
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2500);
+}
+const frac = (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+const LEVEL_LABEL = { advanced: 'Nâng cao', upper: 'Trên mức nâng cao', expert: 'Chuyên sâu' };
+
+// ============================================================================
+// 2. DATA: 10 LESSONS + EXACTLY 120 MCQs (12 PER LESSON: 4 ADV, 4 UPPER, 4 EXPERT)
+// ============================================================================
+const LESSONS = [
+  // ==========================================================================
+  // BÀI 1
+  // ==========================================================================
+  {
+    id: 1, code: '01', short: 'Phương pháp DTH & DTH Mô tả',
+    title: 'Ôn tập Phương pháp Dịch tễ học và Dịch tễ học Mô tả',
+    sources: 'Vietnam FETP Intermediate, ĐH Y Hà Nội, WHO Basic Epidemiology (2nd), Thông tư 17/2019/TT-BYT, ĐH Y Dược Huế',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Định nghĩa Dịch tễ học, Bộ 5W &amp; Tư duy Quần thể</h3>
+          <p>Theo <strong>Miquel Porta / John Last</strong>: Dịch tễ học nghiên cứu sự <strong>phân bố</strong> (DTH mô tả: <em>What, Who, Where, When</em>) và các <strong>yếu tố quyết định</strong> (DTH phân tích: <em>Why/How</em>) của các trạng thái/sự kiện sức khỏe trong một quần thể xác định, và <strong>ứng dụng</strong> để kiểm soát vấn đề sức khỏe.</p>
+          <div class="grid-2">
+            <div><strong>🔬 Bác sĩ lâm sàng ("Microscopiste"):</strong> Tập trung vào 1 cá thể bệnh nhân (chẩn đoán, điều trị, tiên lượng cá thể).</div>
+            <div><strong>🔭 Nhà Dịch tễ học ("Téléscopiste"):</strong> Tập trung vào quần thể (đếm → chia cho dân số nguy cơ → so sánh; kiểm soát dịch cộng đồng).</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Giám sát (TT 17/2019/TT-BYT), 10 Bước Điều tra Dịch &amp; Đường cong Dịch</h3>
+          <ul>
+            <li><strong>Chu trình giám sát:</strong> Gồm <em>Giám sát dựa vào chỉ số (IBS: thường xuyên &amp; trọng điểm)</em> và <em>Giám sát dựa vào sự kiện (EBS)</em>. Phân công đáp ứng theo tuyến xã/huyện/tỉnh.</li>
+            <li><strong>9 bệnh nhóm B bắt buộc cách ly (TT 17/2019/TT-BYT):</strong> Bạch hầu, ho gà, sởi, rubella, bệnh than, viêm màng não do não mô cầu, tay chân miệng, thủy đậu, quai bị.</li>
+            <li><strong>Định nghĩa ca bệnh:</strong> Phân bậc <em>Nghi ngờ / Có khả năng / Xác định</em>. Định nghĩa ca bệnh <strong>giám sát phải ổn định lâu dài</strong>; định nghĩa ca bệnh <strong>ổ dịch có thể cập nhật linh hoạt</strong> (từ rộng/nhạy sang chặt/đặc hiệu).</li>
+            <li><strong>Đường cong dịch (Epi Curve):</strong> Nguồn điểm (1 đỉnh nhọn trong ~1 thời kỳ ủ bệnh), nguồn chung liên tục (cao nguyên kéo dài), nguồn chung gián đoạn (nhiều đỉnh không đều), lây lan người–người (nhiều đỉnh cao dần cách nhau ~1 thời kỳ ủ bệnh). <strong>Đơn vị trục X = 1/8 đến 1/3 thời gian ủ bệnh trung bình.</strong></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>3. Đo lường Tần suất Bệnh tật, Tử vong &amp; 4 Thiết kế Mô tả</h3>
+          <div class="table-wrap">
+            <table class="epi-table">
+              <thead><tr><th>Thước đo</th><th>Công thức</th><th>Đặc trưng &amp; Lưu ý</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Tỷ số (Ratio)</strong></td><td>${frac('a','b')}</td><td>Tử số không thuộc mẫu số (VD: tỷ số nam/nữ).</td></tr>
+                <tr><td><strong>Tỷ lệ (Proportion)</strong></td><td>${frac('a','a+b')} × 100%</td><td>Tử số thuộc mẫu số (0–100%), không đơn vị thời gian.</td></tr>
+                <tr><td><strong>Nguy cơ / CI / AR</strong></td><td>${frac('Ca mới mắc trong kỳ','Quần thể nguy cơ đầu kỳ')}</td><td>Xác suất mắc bệnh trong quần thể khép kín/ổ dịch.</td></tr>
+                <tr><td><strong>Mật độ mới mắc (ID)</strong></td><td>${frac('Ca mới mắc','Tổng người-thời gian nguy cơ')}</td><td>Đo <em>tốc độ</em> trong quần thể động (có người vào/ra, mất dấu).</td></tr>
+                <tr><td><strong>Hiện mắc (P)</strong></td><td>${frac('Tổng ca hiện có (cũ+mới)','Tổng quần thể')}</td><td>Hiện mắc điểm &amp; kỳ. Trạng thái ổn định, bệnh hiếm: <strong>P ≈ I × D̄</strong>.</td></tr>
+                <tr><td><strong>Tỷ lệ chết/mắc (CFR)</strong></td><td>${frac('Tử vong do bệnh','Tổng ca mắc bệnh đó')} × 100%</td><td>Đo độc lực &amp; chất lượng điều trị. <em>Là tỷ lệ %, không phải tỷ suất!</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:8px;"><strong>4 Thiết kế Mô tả:</strong> Báo cáo ca bệnh, Loạt ca bệnh, Tương quan/Sinh thái (mức quần thể), Cắt ngang mô tả.</p>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Điểm cần ghi chú</h3>
+          <ul>
+            <li><strong>Nguyên tắc 3 bước:</strong> Đếm → Chia (cho quần thể nguy cơ) → So sánh (VD John Snow 1854: Southwark 5,0/1.000 vs Lambeth 0,9/1.000).</li>
+            <li><strong>Hiện mắc P tăng không có nghĩa dịch đang lây mạnh hơn:</strong> Nếu thuốc mới kéo dài thời gian sống (D̄ tăng, như ARV trong HIV) thì P tăng dù mới mắc I không đổi.</li>
+            <li><strong>Bản đồ chấm (Spot map) vs Bản đồ tỷ lệ (Choropleth):</strong> Bản đồ chấm chỉ biểu diễn số ca tuyệt đối, dễ gây hiểu nhầm ở nơi đông dân nếu không chia cho dân số.</li>
+          </ul>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh &amp; Cạm bẫy kinh điển</h3>
+          <ul>
+            <li><strong>Kết luận có dịch giả tạo (Pseudo-outbreak):</strong> Do tăng cường giám sát, đổi định nghĩa ca bệnh, đổi kỹ thuật xét nghiệm mới nhạy hơn, hoặc tăng dân số đột ngột.</li>
+            <li><strong>Ngụy biện sinh thái (Ecological fallacy):</strong> Suy luận mức cá thể từ tương quan mức quần thể. <em>VD thật (ISAAC 28 nước):</em> Tương quan dương giữa doanh số kháng sinh và hen suyễn biến mất/đảo chiều khi hiệu chỉnh thu nhập quốc dân (GNP); hay tương quan nữ sinh bỏ học &amp; mang thai cấp trường.</li>
+            <li><strong>Nhầm CFR là tỷ suất tử vong quần thể (CSMR):</strong> Mẫu số của CFR là số người mắc bệnh, không phải toàn dân số và không có đơn vị người-thời gian.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 1: Tính Mật độ mới mắc, CI, Hiện mắc, CFR &amp; Trục X Đường cong dịch</h3>
+        <ol>
+          <li><strong>Đoàn hệ 7 người theo dõi 7 năm (WHO Basic Epi Hình 2.3):</strong> 3 ca mới mắc; tổng thời gian không bệnh là 33 người-năm (PY); 1 ca tử vong trước năm 4; đầu năm 4 có 6 người còn sống và 2 người đang mang bệnh. Tính ID (/100 PY), CI (%), P đầu năm 4 (%) và CFR (%).</li>
+          <li><strong>Bệnh than tỉnh A:</strong> Trong 2 năm có 20 ca mới trên dân số ổn định 250.000 người. Tính ID (/100.000 người-năm).</li>
+          <li><strong>Ổ dịch <em>Clostridium perfringens</em>:</strong> Thời gian ủ bệnh trung bình 10–12 giờ. Nên chọn đơn vị trục X đường cong dịch là bao nhiêu giờ?</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr1-in" type="number" step="0.1" placeholder="Nhập ID bệnh than (/100.000 PY)" style="width:240px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr1-in',4.0,0.1,'pr1-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr1-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr1-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. WHO Hình 2.3:</strong> ID = (3/33)×100 = <strong>9,1/100 PY</strong>; CI = 3/7 = <strong>42,9% (~43%)</strong>; P đầu năm 4 = 2/6 = <strong>33,3%</strong>; CFR = 1/3 = <strong>33,3%</strong>.</p>
+          <p><strong>2. Bệnh than tỉnh A:</strong> Tổng người-năm = 250.000 × 2 = 500.000 PY → ID = (20 / 500.000) × 100.000 = <strong>4,0 ca / 100.000 người-năm</strong>.</p>
+          <p><strong>3. <em>C. perfringens</em>:</strong> 1/8 đến 1/3 của 10–12 giờ → chọn đơn vị trục X là <strong>2 giờ hoặc 3 giờ</strong>.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L1Q1', level:'advanced', q:'Theo định nghĩa dịch tễ học của Porta/Last và khung 5W, cặp câu hỏi nào sau đây thuộc phạm vi của Dịch tễ học PHÂN TÍCH?', options:['What (Cái gì) và Who (Ai)','Where (Ở đâu) và When (Khi nào)','Why (Tại sao) và How (Như thế nào)','Who (Ai) và When (Khi nào)'], answer:2, explain:'Dịch tễ học mô tả trả lời 4W: What, Who, Where, When (phân bố). Dịch tễ học phân tích trả lời Why và How (yếu tố quyết định/nguyên nhân). (Nguồn: Vietnam FETP & WHO Basic Epi)' },
+      { id:'L1Q2', level:'advanced', q:'Một thuốc mới giúp kéo dài thời gian sống trung bình của bệnh nhân bệnh mạn tính X từ 4 năm lên 16 năm nhưng không chữa khỏi hẳn, trong khi tỷ suất mới mắc (I) giữ nguyên. Tỷ lệ hiện mắc (P) sẽ thay đổi ra sao?', options:['Giảm 4 lần','Không đổi','Tăng khoảng 4 lần (do P ≈ I × D̄)','Không thể xác định vì P độc lập với D̄'], answer:2, explain:'Ở trạng thái ổn định với bệnh hiếm, P ≈ I × D̄. Khi I không đổi và thời gian mang bệnh trung bình D̄ tăng 4 lần, P tăng xấp xỉ 4 lần. (Nguồn: WHO Basic Epidemiology Ch. 2)' },
+      { id:'L1Q3', level:'advanced', q:'Trong Thông tư 17/2019/TT-BYT, nhóm bệnh nào sau đây gồm toàn các bệnh truyền nhiễm nhóm B BẮT BUỘC CÁCH LY?', options:['Bạch hầu, ho gà, sởi, rubella, tay chân miệng','Sốt xuất huyết Dengue, viêm gan B, dại, uốn ván','HIV/AIDS, sốt rét, lao phổi, lỵ amíp','Cúm mùa thông thường, giun đũa, đau mắt đỏ'], answer:0, explain:'9 bệnh nhóm B bắt buộc cách ly theo TT 17/2019/TT-BYT gồm: bạch hầu, ho gà, sởi, rubella, than, viêm màng não mô cầu, tay chân miệng, thủy đậu, quai bị.' },
+      { id:'L1Q4', level:'advanced', q:'Điểm khác biệt cốt lõi giữa "Định nghĩa ca bệnh giám sát" và "Định nghĩa ca bệnh điều tra ổ dịch" là gì?', options:['Định nghĩa giám sát thay đổi hàng tuần, còn ổ dịch giữ cố định suốt vụ dịch','Định nghĩa giám sát phải giữ ổn định lâu dài để so sánh xu hướng; định nghĩa ổ dịch có thể cập nhật linh hoạt từ nhạy sang đặc hiệu','Định nghĩa ổ dịch chỉ dựa vào xét nghiệm PCR','Hai định nghĩa này hoàn toàn giống nhau'], answer:1, explain:'Giám sát cần tính nhất quán theo thời gian để phát hiện xu hướng/ngưỡng dịch; trong ổ dịch ban đầu cần định nghĩa nhạy để tìm ca, sau khi rõ tác nhân chuyển sang đặc hiệu hơn cho nghiên cứu phân tích. (Nguồn: FETP-I)' },
+      { id:'L1Q5', level:'upper', q:'Một ổ dịch ngộ độc thực phẩm do Clostridium perfringens có thời gian ủ bệnh trung bình 10–12 giờ. Để vẽ đường cong dịch thấy rõ đỉnh dịch, nên chọn đơn vị trục X là:', options:['12 giờ','2 giờ hoặc 3 giờ','15 phút','24 giờ'], answer:1, explain:'Quy tắc FETP/CDC: đơn vị trục X nên bằng 1/8 đến 1/3 thời gian ủ bệnh trung bình. Với 10–12 giờ, chọn 2–3 giờ là tối ưu. (Nguồn: US CDC Field Epi Manual)' },
+      { id:'L1Q6', level:'upper', q:'Tại tỉnh A có dân số ổn định 250.000 người, trong 2 năm liên tiếp ghi nhận tổng cộng 20 ca bệnh than mới mắc. Mật độ mới mắc (Incidence Density) của bệnh than là:', options:['8,0 ca / 100.000 người-năm','4,0 ca / 100.000 người-năm','2,0 ca / 100.000 người-năm','10,0 ca / 100.000 người-năm'], answer:1, explain:'Tổng người-thời gian = 250.000 × 2 = 500.000 người-năm. ID = (20 / 500.000) × 100.000 = 4,0 ca / 100.000 người-năm. (Nguồn: Bài tập FETP)' },
+      { id:'L1Q7', level:'upper', q:'Một đường cong dịch xuất hiện nhiều đỉnh nối tiếp nhau, đỉnh sau cao hơn đỉnh trước và các đỉnh cách nhau khoảng 1 thời kỳ ủ bệnh. Đây là đặc trưng của hình thái lây truyền nào?', options:['Nguồn điểm (Point source)','Nguồn chung liên tục','Lây lan từ người sang người (Propagated)','Nguồn chung gián đoạn'], answer:2, explain:'Dịch lây lan người–người (Propagated) tạo ra các làn sóng ca thứ phát cách nhau khoảng 1 thời kỳ ủ bệnh và thường cao dần trước khi suy giảm. (Nguồn: CDC & FETP)' },
+      { id:'L1Q8', level:'upper', q:'Trong đoàn hệ 7 người theo dõi 7 năm (WHO Hình 2.3), có 3 ca mắc bệnh với tổng thời gian không bệnh là 33 người-năm, trong đó 1 ca tử vong. Giá trị mật độ mới mắc (ID) và tỷ lệ chết/mắc (CFR) lần lượt là:', options:['ID = 9,1/100 PY; CFR = 33,3%','ID = 42,9/100 PY; CFR = 14,3%','ID = 6,1/100 PY; CFR = 33,3%','ID = 9,1/100 PY; CFR = 14,3%'], answer:0, explain:'ID = (3 / 33) × 100 = 9,1 / 100 người-năm. CFR = số chết do bệnh / số mắc bệnh = 1 / 3 = 33,3%. (Nguồn: WHO Basic Epi Hình 2.3)' },
+      { id:'L1Q9', level:'expert', q:'Về bản chất toán học dịch tễ học, nhận định nào sau đây ĐÚNG NHẤT về Tỷ lệ chết/mắc (Case Fatality Rate - CFR)?', options:['Là một tỷ suất thực sự có đơn vị người-năm ở mẫu số','Thực chất là một tỷ lệ (proportion) không thứ nguyên vì mẫu số là số ca mắc bệnh, không có thời gian','Luôn nhỏ hơn tỷ suất tử vong đặc hiệu theo nguyên nhân (CSMR)','Bằng số ca tử vong chia cho tổng dân số giữa năm'], answer:1, explain:'Dù tên tiếng Anh có chữ "Rate", CFR = d/m là một tỷ lệ (proportion) đo độ nặng/độc lực bệnh, không phải tỷ suất tốc độ có người-thời gian. (Nguồn: WHO Basic Epi & ĐH Y Dược Huế)' },
+      { id:'L1Q10', level:'expert', q:'Trong nghiên cứu sinh thái ISAAC trên 28 quốc gia, doanh số kháng sinh tương quan dương mạnh với tỷ lệ hen suyễn trẻ em, nhưng khi hiệu chỉnh theo thu nhập quốc dân (GNP) thì mối tương quan đảo chiều. Hiện tượng này cảnh báo lỗi nào?', options:['Sai lệch nhớ lại (Recall bias)','Ngụy biện sinh thái (Ecological fallacy) và nhiễu ở mức quần thể','Sai lệch Berkson','Hiệu ứng công nhân khỏe mạnh'], answer:1, explain:'Dữ liệu gộp cấp quốc gia không phản ánh mối liên quan ở mức cá thể và rất dễ bị nhiễu bởi biến kinh tế-xã hội như GNP (Ngụy biện sinh thái). (Nguồn: WHO Basic Epi)' },
+      { id:'L1Q11', level:'expert', q:'Hệ thống giám sát một tỉnh ghi nhận số ca sốt xuất huyết tăng gấp 2 lần trong tháng này so với tháng trước. Trước khi kết luận có dịch thực sự, nhà dịch tễ học thực địa cần loại trừ nguyên nhân "dịch giả tạo" nào sau đây?', options:['Thay đổi định nghĩa ca bệnh hoặc triển khai xét nghiệm nhanh NS1 rộng rãi hơn','Tăng cường truyền thông khiến người dân đi khám nhiều hơn','Nhập trùng báo cáo từ bệnh viện tư nhân','Tất cả các nguyên nhân trên'], answer:3, explain:'Tất cả 3 yếu tố (đổi định nghĩa/test nhạy hơn, tăng cường giám sát/đi khám, lỗi báo cáo trùng lặp) đều có thể tạo ra sự gia tăng giả tạo số ca giám sát. (Nguồn: FETP-I & CDC)' },
+      { id:'L1Q12', level:'expert', q:'Vì sao trên bản đồ phân bố dịch sốt xuất huyết toàn tỉnh, việc chỉ sử dụng Bản đồ chấm (Spot map) có thể dẫn đến phân bổ nguồn lực sai lầm?', options:['Bản đồ chấm không thể hiện được thời gian khởi phát','Bản đồ chấm chỉ thể hiện tử số (số ca tuyệt đối) mà không chia cho mật độ dân số nguy cơ (mẫu số), nên khu vực đô thị đông dân luôn có vẻ dày đặc chấm hơn dù tỷ suất mắc có thể thấp hơn huyện miền núi','Bản đồ chấm chỉ dùng cho bệnh không lây nhiễm','Bản đồ chấm vi phạm quy định bảo mật dữ liệu'], answer:1, explain:'Để so sánh nguy cơ giữa các địa bàn có quy mô dân số khác nhau, bắt buộc phải chia cho dân số để vẽ bản đồ tỷ lệ (Choropleth map). (Nguồn: Vietnam FETP)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 2
+  // ==========================================================================
+  {
+    id: 2, code: '02', short: 'Thiết kế NC DTH Phân tích',
+    title: 'Thiết kế Nghiên cứu Dịch tễ học Phân tích',
+    sources: 'Vietnam FETP Intermediate (Bài 2a, 2b), ĐH Y Hà Nội, WHO Basic Epidemiology (Ch. 3), Doll & Hill, Parsonnet 1991',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Dấu ấn Phân biệt Mô tả vs Phân tích &amp; Cây phân loại</h3>
+          <p>Dấu ấn cốt lõi của <strong>Nghiên cứu Phân tích</strong> là <strong>CÓ NHÓM SO SÁNH</strong> ngay từ thiết kế ban đầu để kiểm định giả thuyết nhân quả.</p>
+          <ul>
+            <li><strong>Quan sát phân tích:</strong> Thuần tập (Cohort: đi từ Phơi nhiễm → Bệnh), Bệnh–Chứng (Case–Control: đi từ Bệnh → Phơi nhiễm), Cắt ngang phân tích (đo đồng thời).</li>
+            <li><strong>Can thiệp/Thực nghiệm:</strong> Nhà nghiên cứu chủ động phân bổ can thiệp: RCT (cá thể), Thử nghiệm thực địa (người khỏe nguy cơ cao), Thử nghiệm cộng đồng (CIT — VD lao Ethiopia 32 cộng đồng, Stanford 5 thành phố), Thiết kế chéo (Crossover), Thiết kế Zelen.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Thuần tập (Cohort) vs Bệnh–Chứng (Case–Control) &amp; Thiết kế Lai</h3>
+          <div class="table-wrap">
+            <table class="epi-table">
+              <thead><tr><th>Tiêu chí</th><th>Thuần tập (Cohort)</th><th>Bệnh–Chứng (Case–Control)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Điểm xuất phát</strong></td><td>Phơi nhiễm (tất cả chưa mắc bệnh, có nguy cơ)</td><td>Tình trạng bệnh (ca bệnh vs ca chứng cùng QT nguồn)</td></tr>
+                <tr><td><strong>Phân loại thời gian</strong></td><td>Tiến cứu hoặc Hồi cứu (1 mẫu hoặc 2 mẫu)</td><td>Luôn hồi cứu từ bệnh → phơi nhiễm quá khứ</td></tr>
+                <tr><td><strong>Thế mạnh</strong></td><td>Phơi nhiễm hiếm; đánh giá <strong>nhiều kết cục</strong>; tính trực tiếp I và RR</td><td><strong>Bệnh hiếm</strong>, ủ bệnh dài; đánh giá <strong>nhiều phơi nhiễm</strong> cho 1 bệnh; nhanh, rẻ</td></tr>
+                <tr><td><strong>Chỉ số đo lường</strong></td><td>Tỷ suất mới mắc (CI, ID) &amp; <strong>RR / IRR</strong></td><td>Chỉ tính <strong>Odds Ratio (OR)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:8px;"><strong>Bệnh–chứng lồng thuần tập (Nested Case–Control):</strong> Chọn ca bệnh &amp; chứng từ đoàn hệ sẵn có → giữ được trình tự thời gian, tránh sai lệch nhớ lại, tiết kiệm xét nghiệm sinh học. <em>VD thật (Parsonnet 1991):</em> 186 ca ung thư dạ dày &amp; 186 chứng từ đoàn hệ 128.992 người lưu huyết thanh (84% vs 61% nhiễm <em>H. pylori</em>).</p>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 6 Tiêu chí Chọn Thuần tập Hồi cứu vs Bệnh–Chứng trong Ổ dịch</h3>
+          <ul>
+            <li><strong>Chọn Thuần tập hồi cứu</strong> khi quần thể khép kín, có danh sách đầy đủ (tiệc cưới, trường học, nhà thờ Oswego).</li>
+            <li><strong>Chọn Bệnh–Chứng</strong> khi quần thể mở/rất lớn (toàn thành phố), bệnh hiếm hoặc thời gian ủ bệnh dài.</li>
+            <li><strong>Định nghĩa ca bệnh phân tích:</strong> Ưu tiên <strong>Độ đặc hiệu cao hơn độ nhạy</strong> và <strong>TUYỆT ĐỐI không đưa phơi nhiễm nghi ngờ vào định nghĩa ca bệnh</strong>.</li>
+            <li><strong>Tỷ lệ chứng:bệnh tối ưu thực địa:</strong> 1:1 hoặc 1:2; vượt quá 4:1 ít tăng lực mẫu.</li>
+          </ul>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh &amp; Góc nhìn Phản biện (Sổ ghi chú)</h3>
+          <ul>
+            <li><strong>Chọn nhóm chứng là bạn bè/người nhà:</strong> Dễ có cùng mức phơi nhiễm với ca bệnh (gây kéo OR về 1).</li>
+            <li><strong>Lỗi thiết kế ghép cặp nhưng phân tích không ghép cặp:</strong> Như ví dụ Bạch hầu Tây Nguyên 2020 (45 bệnh, 45 chứng cùng làng ±2 tuổi nhưng chạy Unmatched OR=0,31) — bỏ qua ghép cặp khi phân tích có thể làm méo OR.</li>
+            <li><strong>Hiểu sai "Bệnh hiếm không bao giờ dùng được thuần tập":</strong> Vẫn dùng được bằng <em>thuần tập 2 mẫu</em> chọn quần thể phơi nhiễm nghề nghiệp đặc biệt (VD u trung biểu mô chỉ 8,24/triệu ở Mỹ nhưng dùng thuần tập 20.000 công nhân amiăng).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 2: Phân loại 4 Tình huống Thực địa FETP &amp; Đối chiếu Doll &amp; Hill</h3>
+        <ol>
+          <li>Ghi danh 200 thanh niên trong cộng đồng, xem ai đã bỏ học/hoàn thành và tra cứu hồ sơ suy dinh dưỡng thời thơ ấu.</li>
+          <li>Theo dõi 500 trẻ nhiễm HIV tại Kigali trong 12 tháng để xem tỷ lệ phát triển bệnh lao.</li>
+          <li>Điều tra 30 khách dự tiệc cưới bị ngộ độc thực phẩm (có đủ danh sách khách).</li>
+          <li>Điều tra 23 ca viêm gan A rải rác tại một thành phố 1 triệu dân.</li>
+        </ol>
+        <button class="btn btn-primary btn-sm" onclick="toggleId('pr2-sol')">Xem đáp án &amp; Giải thích</button>
+        <div id="pr2-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Thuần tập hồi cứu</strong> (cả phơi nhiễm suy dinh dưỡng lẫn kết cục bỏ học đều đã xảy ra trong quá khứ).</p>
+          <p><strong>2. Thuần tập tiến cứu</strong> (theo dõi xuôi 12 tháng tới tương lai để ghi nhận ca lao mới mắc).</p>
+          <p><strong>3. Thuần tập hồi cứu</strong> (quần thể khép kín 30 khách, tính AR từng món và RR).</p>
+          <p><strong>4. Bệnh–Chứng</strong> (quần thể thành phố quá lớn, không thể lập danh sách người phơi nhiễm → chọn 23 bệnh &amp; 23–46 chứng, tính OR).</p>
+          <p><em>Đối chiếu Doll &amp; Hill:</em> Năm 1947 làm <strong>Bệnh–Chứng</strong> (phát hiện nhanh mối liên quan hút thuốc–ung thư phổi); năm 1951 làm <strong>Thuần tập tiến cứu</strong> 59.600 bác sĩ Anh (68% phản hồi) để khẳng định trình tự thời gian và đo tỷ suất tử vong trực tiếp.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L2Q1', level:'advanced', q:'Đặc điểm cốt lõi nhất phân biệt một nghiên cứu Dịch tễ học PHÂN TÍCH với nghiên cứu MÔ TẢ là gì?', options:['Luôn có phân bổ ngẫu nhiên và làm mù kép','Có nhóm so sánh ngay từ thiết kế để ước lượng mức nền/dự kiến và kiểm định giả thuyết','Chỉ sử dụng dữ liệu xét nghiệm sinh học phân tử','Luôn có cỡ mẫu trên 1.000 người'], answer:1, explain:'Sự hiện diện của nhóm so sánh (comparison group) là dấu ấn đặc trưng phân biệt nghiên cứu phân tích với nghiên cứu mô tả. (Nguồn: FETP Bài 2a)' },
+      { id:'L2Q2', level:'advanced', q:'Trong nghiên cứu phân tích, khi xây dựng định nghĩa ca bệnh, nhà dịch tễ học cần ưu tiên đặc tính nào và tuyệt đối tránh điều gì?', options:['Ưu tiên độ nhạy; đưa phơi nhiễm nghi ngờ vào định nghĩa ca bệnh','Ưu tiên độ đặc hiệu hơn độ nhạy; TUYỆT ĐỐI không đưa phơi nhiễm nghi ngờ vào định nghĩa ca bệnh','Ưu tiên ca hiện mắc cũ hơn ca mới mắc','Chỉ dựa vào khai báo chủ quan của bệnh nhân'], answer:1, explain:'Độ đặc hiệu cao giúp tránh đưa nhầm người không bệnh vào nhóm bệnh (làm loãng RR/OR về 1); đưa phơi nhiễm vào định nghĩa sẽ tạo ra mối liên quan giả tạo 100%. (Nguồn: FETP Bài 2b)' },
+      { id:'L2Q3', level:'advanced', q:'Điều kiện tiên quyết đối với toàn bộ đối tượng đầu vào của một nghiên cứu Thuần tập (Cohort) là gì?', options:['Đều đã mắc bệnh nghiên cứu','Đều không mắc bệnh nghiên cứu tại thời điểm bắt đầu và đều có nguy cơ mắc bệnh đó','Phải có tỷ lệ phơi nhiễm đúng bằng 50%','Phải được phân bổ ngẫu nhiên vào nhóm phơi nhiễm'], answer:1, explain:'Thuần tập đo lường ca mới mắc nên đầu vào bắt buộc chưa mắc bệnh nhưng phải có nguy cơ (VD loại nam giới khi nghiên cứu ung thư cổ tử cung). (Nguồn: WHO Basic Epi Ch. 3)' },
+      { id:'L2Q4', level:'advanced', q:'Trong thực hành dịch tễ học thực địa, tỷ lệ số ca chứng trên mỗi ca bệnh thường được khuyến nghị tối ưu là bao nhiêu để cân bằng giữa lực mẫu và chi phí?', options:['1:1 hoặc 2:1 (hiếm khi cần vượt quá 4:1)','Luôn bắt buộc 10:1','Luôn bắt buộc 1:2 (nhiều bệnh hơn chứng)','Tối thiểu 6:1'], answer:0, explain:'Tăng tỷ lệ chứng:bệnh từ 1:1 lên 2:1 hoặc 4:1 giúp tăng lực thống kê, nhưng vượt quá 4:1 thì lợi ích tăng thêm rất nhỏ so với chi phí. (Nguồn: FETP Bài 2b)' },
+      { id:'L2Q5', level:'upper', q:'Nhà điều tra ghi danh 200 thanh niên trong cộng đồng, xác định ai đã bỏ học/hoàn thành chương trình và tra cứu hồ sơ y tế xem họ có bị suy dinh dưỡng lúc 2 tuổi hay không. Đây là thiết kế nào?', options:['Nghiên cứu cắt ngang','Nghiên cứu thuần tập tiến cứu','Nghiên cứu thuần tập hồi cứu','Nghiên cứu bệnh–chứng'], answer:2, explain:'Đi xuôi từ phơi nhiễm (suy dinh dưỡng lúc 2 tuổi) đến kết cục (bỏ học), nhưng cả hai sự kiện đều đã xảy ra trong quá khứ trước khi thu thập số liệu → Thuần tập hồi cứu. (Nguồn: FETP Bài 2a)' },
+      { id:'L2Q6', level:'upper', q:'Một vụ dịch viêm gan A xảy ra với 23 ca rải rác khắp một thành phố 1 triệu dân, nghi ngờ liên quan đến nhiều quán ăn vỉa hè. Thiết kế phân tích nào phù hợp nhất?', options:['Thuần tập tiến cứu toàn thành phố','Thuần tập hồi cứu','Bệnh–Chứng (Case–Control)','Thử nghiệm can thiệp cộng đồng'], answer:2, explain:'Quần thể mở rất lớn không thể liệt kê danh sách phơi nhiễm, số ca ít (23 ca) và cần khảo sát nhiều phơi nhiễm cùng lúc → Bệnh–Chứng là lựa chọn tối ưu. (Nguồn: FETP)' },
+      { id:'L2Q7', level:'upper', q:'Khi tuyển nhóm chứng cho nghiên cứu bệnh–chứng, nhược điểm lớn nhất nếu chọn "bạn bè hoặc thành viên cùng hộ gia đình" của ca bệnh là gì?', options:['Quá tốn kém chi phí di chuyển','Họ có xu hướng có mức độ phơi nhiễm giống với ca bệnh (overmatching tự nhiên), làm kéo OR về 1','Không thể phỏng vấn bằng bảng câu hỏi chuẩn','Không có nhóm so sánh'], answer:1, explain:'Bạn bè/người nhà thường chia sẻ cùng lối sống, bữa ăn, môi trường với ca bệnh nên dễ phơi nhiễm giống ca bệnh, làm giảm khả năng phát hiện yếu tố nguy cơ. (Nguồn: FETP Bài 2b)' },
+      { id:'L2Q8', level:'upper', q:'Ưu điểm vượt trội nhất của thiết kế Bệnh–Chứng lồng thuần tập (Nested Case–Control, như nghiên cứu H. pylori & ung thư dạ dày của Parsonnet 1991 trên 128.992 người) là gì?', options:['Tính trực tiếp được mật độ mới mắc','Đảm bảo trình tự thời gian, tránh sai lệch nhớ lại và tiết kiệm chi phí xét nghiệm sinh học trên mẫu đã lưu trữ','Loại bỏ hoàn toàn mọi yếu tố nhiễu chưa biết','Thay thế hoàn toàn thử nghiệm lâm sàng ngẫu nhiên'], answer:1, explain:'Chỉ cần xét nghiệm mẫu huyết thanh đã lưu từ trước trên 186 bệnh và 186 chứng thay vì toàn bộ 128.992 người, mà vẫn giữ được trình tự thời gian. (Nguồn: WHO & ĐH Y Hà Nội)' },
+      { id:'L2Q9', level:'expert', q:'Nhận định "Bệnh cực hiếm như u trung biểu mô màng phổi (8,24 ca/1 triệu dân Mỹ) không thể nghiên cứu bằng thiết kế thuần tập" là ĐÚNG hay SAI?', options:['Đúng tuyệt đối vì cỡ mẫu thuần tập sẽ lên tới hàng chục triệu người','Sai, vì có thể dùng thuần tập 2 mẫu chọn đích danh quần thể phơi nhiễm nghề nghiệp đặc biệt (như 20.000 công nhân amiăng) nơi tỷ suất mắc cao hơn rất nhiều','Đúng, bắt buộc phải dùng nghiên cứu cắt ngang','Sai, vì có thể dùng nghiên cứu sinh thái'], answer:1, explain:'Bệnh hiếm trong dân số chung nhưng nếu gắn chặt với một phơi nhiễm nghề nghiệp hiếm thì thuần tập 2 mẫu (chọn nhóm công nhân phơi nhiễm) lại rất hiệu quả. (Nguồn: ĐH Y Hà Nội)' },
+      { id:'L2Q10', level:'expert', q:'Trong nghiên cứu Bạch hầu Tây Nguyên 2020 (Bài 2b FETP), nhóm chứng được chọn cùng làng và ±2 tuổi với từng ca bệnh (ghép cặp), nhưng khi tính toán lại dùng phân tích không ghép cặp (Unmatched OR = 0,31). Vấn đề phương pháp luận ở đây là gì?', options:['Không có vấn đề gì vì OR bất biến','Trong bệnh–chứng, ghép cặp trong thiết kế tạo ra sai lệch chọn lựa hướng về 1 nếu bỏ qua ghép cặp khi phân tích; cần dùng phân tích ghép cặp (McNemar/hồi quy logistic có điều kiện)','Làm tăng lực thống kê lên gấp đôi','Biến OR thành RR chính xác'], answer:1, explain:'Ghép cặp trong bệnh–chứng bắt buộc phải đi kèm phân tích ghép cặp để kiểm soát cấu trúc tương quan do thiết kế tạo ra. (Nguồn: Sổ ghi chú & ĐH Y Hà Nội)' },
+      { id:'L2Q11', level:'expert', q:'Trong Thử nghiệm can thiệp cộng đồng (CIT, như nghiên cứu phòng chống lao 32 cộng đồng ở Ethiopia), thách thức phương pháp luận lớn nhất so với RCT cá thể là gì?', options:['Không thể đo lường tỷ suất mới mắc','Hiện tượng "ô nhiễm" (contamination) giữa cộng đồng can thiệp và chứng, và hiệu ứng cụm (clustering) làm giảm cỡ mẫu hiệu dụng','Không thể tính được RR','Không cần phê duyệt đạo đức nghiên cứu'], answer:1, explain:'Trong CIT, thông tin/can thiệp dễ lan sang cộng đồng chứng (contamination) và các cá thể trong cùng cụm có tính tương quan nên cần hiệu chỉnh hiệu ứng cụm (DEFF). (Nguồn: WHO Basic Epi Ch. 3)' },
+      { id:'L2Q12', level:'expert', q:'Nhận định "Nghiên cứu thuần tập chỉ nghiên cứu được 1 phơi nhiễm duy nhất" chỉ đúng chặt chẽ trong trường hợp nào?', options:['Đúng với mọi nghiên cứu thuần tập','Chỉ đúng với thuần tập 2 mẫu (chọn theo 1 phơi nhiễm hiếm); còn thuần tập 1 mẫu (như tiệc Oswego hay Framingham) vẫn đánh giá đồng thời nhiều phơi nhiễm','Chỉ đúng với thuần tập hồi cứu','Sai hoàn toàn vì thuần tập chỉ đánh giá 1 kết cục'], answer:1, explain:'Thuần tập 1 mẫu tuyển toàn bộ quần thể nguy cơ rồi đo nhiều yếu tố phơi nhiễm cùng lúc (VD 14 món ăn tiệc Oswego). (Nguồn: Sổ ghi chú FETP)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 3
+  // ==========================================================================
+  {
+    id: 3, code: '03', short: 'Tiếp cận Phân tích Dữ liệu',
+    title: 'Tiếp cận Phân tích Dữ liệu',
+    sources: 'Vietnam FETP, US CDC Field Epi Manual (Ch. 8), WHO Basic Epidemiology (Ch. 4), PGS.TS. Lưu Ngọc Hoạt',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Kế hoạch Phân tích, Bảng giả (Dummy Tables) &amp; Làm sạch Dữ liệu</h3>
+          <ul>
+            <li>Lập <strong>Kế hoạch phân tích</strong> &amp; <strong>Bảng giả (Dummy tables)</strong> <em>trước khi</em> thu thập số liệu.</li>
+            <li><strong>Làm sạch dữ liệu:</strong> Rà soát 3 lỗi kinh điển: <em>Thiếu dữ liệu (Missing)</em>, <em>Trùng lặp (Duplicates)</em>, <em>Giá trị ngoại lệ/phi thực tế (Outliers)</em>; áp dụng nhập liệu kép &amp; bước nhảy logic (Check code).</li>
+            <li><strong>Chọn thước đo tóm tắt theo phân phối:</strong> 1 đỉnh đối xứng → <em>Mean &amp; SD</em>; 1 đỉnh xiên lệch/có ngoại lai → <em>Median &amp; IQR/Range</em>; đa đỉnh → <em>Mode &amp; Range</em>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Suy luận Thống kê, Kiểm định Giả thuyết &amp; Hồi quy Đa biến</h3>
+          <ul>
+            <li><strong>Giá trị p:</strong> Xác suất quan sát được dữ liệu cực đoan như vậy <em>nếu H<sub>0</sub> đúng</em> (phụ thuộc <strong>độ mạnh liên quan</strong> &amp; <strong>cỡ mẫu</strong>). Sai lầm loại I (α = 0,05), loại II (β), Lực mẫu = 1 − β (≥ 80%).</li>
+            <li><strong>KTC 95% (95% CI):</strong> Cho biết đồng thời <em>độ mạnh</em>, <em>độ chính xác</em> và <em>ý nghĩa thống kê</em> (tỷ số RR/OR so với 1,0; hiệu số RD so với 0).</li>
+            <li><strong>Chọn kiểm định bảng 2×2:</strong> <em>Chi-square (χ²)</em> khi mọi vọng trị E ≥ 5; <em>Fisher Exact</em> khi n &lt; 30 hoặc có ô E &lt; 5; <em>McNemar</em> χ² = (b−c)²/(b+c) cho bắt cặp 1:1.</li>
+            <li><strong>3 Mô hình Hồi quy (WHO Ch. 4):</strong> Tuyến tính (Y liên tục chuẩn), Logistic (Y nhị phân 0/1 → <strong>e<sup>β</sup> = OR hiệu chỉnh</strong>), Cox Hazard (thời gian đến biến cố + kiểm duyệt/censoring → <strong>e<sup>β</sup> = HR</strong>, kết hợp Kaplan–Meier).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Bộ tứ Anscombe &amp; Đọc Output Epi Info 7</h3>
+          <p><strong>Bộ tứ Anscombe (Lưu Ngọc Hoạt):</strong> 4 bộ dữ liệu khác hẳn nhau nhưng cho cùng hệ số góc 0,50 và R² ≈ 0,666 → <strong>BẮT BUỘC vẽ biểu đồ phân tán trước khi chạy hồi quy!</strong></p>
+          <p><strong>Output Epi Info 7:</strong> Chọn <em>Odds Ratio (cross product)</em>; <strong>bỏ qua dòng RR nếu là nghiên cứu bệnh–chứng</strong>.</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh</h3>
+          <ul>
+            <li>Không dùng thống kê suy luận (p-value, 95% CI) trên mẫu thuận tiện/không đại diện hoặc điều tra toàn bộ dân số.</li>
+            <li>"Không có YNTK (p &gt; 0,05)" <strong>KHÔNG</strong> đồng nghĩa "không có tác động" khi cỡ mẫu nhỏ (thiếu lực mẫu).</li>
+            <li>Không ép biến định lượng sang định tính ngay lúc thu thập (VD chỉ ghi cân nặng &lt;2500g / ≥2500g làm mất thông tin).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 3: McNemar (EBV &amp; NPC), Epi Info Oswego &amp; Dãy số có Ngoại lai</h3>
+        <ol>
+          <li><strong>Bệnh–chứng ghép cặp 1:1 (200 cặp EBV &amp; NPC):</strong> 45 cặp (+/+), 56 cặp (+/-), 28 cặp (-/+), 71 cặp (-/-). Tính χ²<sub>McNemar</sub> (chưa hiệu chỉnh) và OR<sub>ghép cặp</sub>.</li>
+          <li><strong>Dãy 9 số:</strong> <code>15, 16, 18, 20, 23, 24, 26, 28, 80</code>. Tính Mean và Median, chọn tham số đại diện đúng.</li>
+          <li><strong>Epi Info 7 Kem va-ni Oswego:</strong> 43/54 vs 3/21 → RR = 5,57; OR = 23,45; χ² = 27,22. Vì sao RR và OR chênh lệch lớn?</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr3-in" type="number" step="0.01" placeholder="Nhập χ² McNemar (VD: 9.33)" style="width:220px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr3-in',9.33,0.05,'pr3-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr3-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr3-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. McNemar:</strong> χ² = (56 − 28)² / (56 + 28) = 784 / 84 = <strong>9,33</strong> (p &lt; 0,01). OR<sub>ghép cặp</sub> = 56 / 28 = <strong>2,0</strong>.</p>
+          <p><strong>2. Dãy 9 số:</strong> Mean = 250/9 = <strong>27,8</strong> (bị kéo lệch bởi ngoại lai 80); Median = <strong>23</strong> → chọn <strong>Median &amp; IQR</strong>.</p>
+          <p><strong>3. Oswego:</strong> Tỷ suất tấn công rất cao (79,6% và 14,3% &gt; 10%) nên vi phạm giả định bệnh hiếm → OR (23,45) phóng đại mạnh hơn RR (5,57).</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L3Q1', level:'advanced', q:'Khi phân phối của một biến định lượng (như thời gian ủ bệnh hoặc chi phí điều trị) có 1 đỉnh nhưng xiên lệch mạnh sang phải và có giá trị ngoại lai, cặp thước đo mô tả nào là chuẩn nhất?', options:['Trung bình (Mean) và Độ lệch chuẩn (SD)','Trung vị (Median) và Khoảng tứ phân vị (IQR)','Yếu vị (Mode) và Phương sai','Trung bình và Sai số chuẩn (SE)'], answer:1, explain:'Trung vị (Median) và IQR không bị kéo lệch bởi các giá trị ngoại lai và phân phối xiên lệch. (Nguồn: FETP & Lưu Ngọc Hoạt)' },
+      { id:'L3Q2', level:'advanced', q:'Trong kiểm định bảng 2×2 có 26 đối tượng với 1 ô có tần số mong đợi (vọng trị E) bằng 3,4, kiểm định nào sau đây là phù hợp nhất?', options:['Chi-bình phương Pearson','Kiểm định chính xác Fisher (Fisher Exact Test)','Kiểm định t độc lập','Phân tích phương sai ANOVA'], answer:1, explain:'Khi n < 30 hoặc có bất kỳ ô nào có vọng trị E < 5, bắt buộc dùng Fisher Exact Test thay vì Chi-square. (Nguồn: WHO Basic Epi & CDC)' },
+      { id:'L3Q3', level:'advanced', q:'Ba lỗi dữ liệu kinh điển cần rà soát trong bước Làm sạch dữ liệu (Data Cleaning) trước khi phân tích là:', options:['Thiếu dữ liệu (Missing), Trùng lặp (Duplicates), Giá trị ngoại lệ/phi thực tế (Outliers)','Nhiễu, EMM, Sai lệch chọn','Sai lầm loại I, loại II, lực mẫu','Trung bình, trung vị, yếu vị'], answer:0, explain:'Làm sạch dữ liệu tập trung xử lý Missing values, Duplicates và Outliers/Implausible values. (Nguồn: US CDC Field Epi Manual Ch. 8)' },
+      { id:'L3Q4', level:'advanced', q:'Vì sao Khoảng tin cậy 95% (95% CI) được đánh giá cung cấp nhiều thông tin hơn chỉ báo cáo đơn lẻ giá trị p?', options:['Vì 95% CI không cần tính cỡ mẫu','Vì 95% CI cho biết đồng thời độ mạnh (ước lượng điểm), độ chính xác (độ rộng khoảng) và ý nghĩa thống kê (có chứa 1 hay 0 không)','Vì 95% CI luôn nhỏ hơn 0,05','Vì 95% CI loại bỏ hoàn toàn sai lệch hệ thống'], answer:1, explain:'95% CI phản ánh cả độ lớn hiệu ứng, mức độ biến thiên ngẫu nhiên (độ rộng) lẫn ý nghĩa thống kê tại ngưỡng α = 0,05. (Nguồn: WHO Basic Epi Ch. 4)' },
+      { id:'L3Q5', level:'upper', q:'Nghiên cứu bệnh–chứng ghép cặp 1:1 (200 cặp EBV & NPC) có 45 cặp (+/+), 56 cặp (+/-), 28 cặp (-/+), 71 cặp (-/-). Giá trị χ² McNemar (chưa hiệu chỉnh liên tục) và OR ghép cặp lần lượt là:', options:['χ² = 9,33; OR = 2,0','χ² = 10,6; OR = 2,0','χ² = 9,33; OR = 1,58','χ² = 4,67; OR = 0,5'], answer:0, explain:'McNemar chỉ dùng 2 ô bất xứng b=56 và c=28: χ² = (56−28)²/(56+28) = 784/84 = 9,33; OR = b/c = 56/28 = 2,0. (Nguồn: DTH Nâng cao HMU)' },
+      { id:'L3Q6', level:'upper', q:'Cho dãy số liệu 9 quan sát: 15, 16, 18, 20, 23, 24, 26, 28, 80. Nhận định nào sau đây ĐÚNG?', options:['Trung bình = 23 và Trung vị = 27,8','Trung bình = 27,8 bị kéo lệch mạnh bởi ngoại lai 80 (lớn hơn 8/9 số); nên dùng Trung vị = 23','Cần xóa ngay số 80 mà không cần kiểm tra hồ sơ gốc','Phân phối này hoàn toàn đối xứng'], answer:1, explain:'Tổng = 250 → Mean = 27,8; Median = 23. Phải kiểm tra hồ sơ gốc với ngoại lai 80 thay vì tự ý xóa. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L3Q7', level:'upper', q:'Trong mô hình hồi quy Logistic đa biến (biến kết cục nhị phân 0/1), nếu hệ số hồi quy β của biến phơi nhiễm là 0,693, đại lượng e^β ≈ 2,0 biểu thị chỉ số nào?', options:['Risk Ratio (RR) thô','Odds Ratio đã hiệu chỉnh (Adjusted OR)','Hazard Ratio (HR)','Risk Difference (RD)'], answer:1, explain:'Trong hồi quy Logistic, hàm liên kết là logit(p), nên e^β chính là Adjusted Odds Ratio (aOR). (Nguồn: WHO Basic Epi Ch. 4)' },
+      { id:'L3Q8', level:'upper', q:'Khi chạy phân tích bảng 2×2 trên Epi Info 7 cho một nghiên cứu BỆNH–CHỨNG, cán bộ FETP phải xử lý output như thế nào?', options:['Báo cáo Risk Ratio (RR) ở dòng đầu tiên','Chọn Odds Ratio (cross product) kèm KTC 95% và BỎ QUA dòng Risk Ratio vì RR không hợp lệ trong bệnh–chứng','Chỉ báo cáo Chi-square mà không cần OR','Lấy trung bình cộng của RR và OR'], answer:1, explain:'Epi Info 7 mặc định in cả RR và OR cho mọi bảng 2×2; người phân tích phải biết chọn OR và bỏ qua RR khi thiết kế là Bệnh–Chứng. (Nguồn: Vietnam FETP)' },
+      { id:'L3Q9', level:'expert', q:'Bài học phương pháp luận quan trọng nhất từ "Bộ tứ Anscombe" (Anscombe’s Quartet) trong phân tích dữ liệu y sinh học là gì?', options:['R² > 0,65 luôn chứng tỏ mối quan hệ tuyến tính tốt','Các bộ dữ liệu có cấu trúc hoàn toàn khác nhau (parabol, ngoại lai, điểm đòn bẩy) vẫn có thể cho cùng kết quả hồi quy y hệt nhau → BẮT BUỘC vẽ biểu đồ khám phá trước khi chạy mô hình','Không bao giờ nên dùng hồi quy tuyến tính trong y học','Cỡ mẫu n = 11 luôn đủ lực thống kê'], answer:1, explain:'Cả 4 bộ dữ liệu của Anscombe đều cho β1 ≈ 0,50 và R² ≈ 0,666 nhưng chỉ 1 bộ thực sự tuyến tính. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L3Q10', level:'expert', q:'Một nghiên cứu bệnh–chứng cỡ mẫu nhỏ cho OR = 2,5 nhưng p = 0,12 (95% CI: 0,78–8,02). Kết luận nào sau đây là chuẩn xác nhất về mặt khoa học?', options:['Chắc chắn phơi nhiễm hoàn toàn không có tác động nào','Không đủ bằng chứng bác bỏ H0 ở ngưỡng 0,05, nhưng KHÔNG đồng nghĩa với "không có tác động" vì mẫu nhỏ có thể thiếu lực thống kê (sai lầm loại II - β cao)','Nghiên cứu chắc chắn bị sai lệch chọn lựa','Phải tăng ngưỡng α lên 0,15 để có ý nghĩa thống kê'], answer:1, explain:'"Absence of evidence is not evidence of absence" — với mẫu nhỏ, p > 0,05 rất dễ do lực mẫu thấp (β cao). (Nguồn: FETP Bài 2b)' },
+      { id:'L3Q11', level:'expert', q:'Trường hợp nào sau đây KHÔNG nên thực hiện kiểm định giả thuyết thống kê (p-value) để suy luận ra quần thể đích?', options:['Mẫu ngẫu nhiên đơn đủ lớn từ quần thể đích','Mẫu thuận tiện (không xác suất) hoặc dữ liệu tổng điều tra toàn bộ 100% quần thể đích','Thử nghiệm lâm sàng ngẫu nhiên có đối chứng','Nghiên cứu thuần tập đại diện'], answer:1, explain:'Thống kê suy luận dựa trên lý thuyết chọn mẫu xác suất để lượng hóa sai số chọn mẫu; mẫu thuận tiện không đại diện, còn tổng điều tra 100% không có sai số chọn mẫu. (Nguồn: Lưu Ngọc Hoạt & CDC)' },
+      { id:'L3Q12', level:'expert', q:'Mô hình hồi quy Cox Proportional Hazards (kèm đường cong Kaplan–Meier) được lựa chọn ưu tiên trong phân tích dữ liệu sống còn khi nào?', options:['Khi biến kết cục là liên tục phân bố chuẩn tại 1 thời điểm','Khi cần phân tích "thời gian đến biến cố" (time-to-event) có hiện tượng kiểm duyệt (censoring — mất dấu hoặc chưa xảy ra biến cố khi kết thúc nghiên cứu), với e^β là Hazard Ratio (HR)','Khi nghiên cứu cắt ngang tại 1 thời điểm','Khi bảng 2×2 có ô bằng 0'], answer:1, explain:'Hồi quy Cox xử lý hiệu quả dữ liệu thời gian đến biến cố và đối tượng bị kiểm duyệt (censored). (Nguồn: WHO Basic Epi Ch. 4)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 4
+  // ==========================================================================
+  {
+    id: 4, code: '04', short: 'Đo lường Liên quan & Tác động',
+    title: 'Đo lường Mối liên quan và Đo lường Tác động đến Sức khỏe Cộng đồng',
+    sources: 'Vietnam FETP (f12), GS. Nguyễn Văn Tuấn (RR vs OR), ĐH Y Dược Huế, Colditz 1988, Rakai 2000, NHANES I, NEJM 1999',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Nguy cơ (Risk) vs Độ chênh (Odds) &amp; Đo lường Mối liên quan</h3>
+          <div class="formula-box">
+            <strong>Odds</strong> = ${frac('p','1 − p')} &nbsp;|&nbsp;
+            <strong>RR</strong> = ${frac('a / (a+b)','c / (c+d)')} &nbsp;|&nbsp;
+            <strong>OR</strong> = ${frac('a × d','b × c')}
+          </div>
+          <ul>
+            <li><strong>Giả định bệnh hiếm (&lt;10%):</strong> OR chỉ xấp xỉ tốt RR khi bệnh hiếm (&lt;10%). Khi kết cục phổ biến (&gt;10%), OR luôn bị đẩy <strong>xa 1 hơn RR</strong> (phóng đại).</li>
+            <li><strong>Tính đối xứng của OR (GS. Nguyễn Văn Tuấn):</strong> Khi đảo ngược kết cục (bệnh ↔ không bệnh), OR giữ nguyên độ mạnh, trong khi RR thay đổi.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Các Chỉ số Tác động đến Sức khỏe Cộng đồng (SKCĐ)</h3>
+          <div class="table-wrap">
+            <table class="epi-table">
+              <thead><tr><th>Chỉ số</th><th>Công thức</th><th>Ý nghĩa SKCĐ</th></tr></thead>
+              <tbody>
+                <tr><td><strong>AR / RD</strong></td><td>I<sub>e</sub> − I<sub>u</sub></td><td>Nguy cơ thặng dư do phơi nhiễm ở nhóm phơi nhiễm.</td></tr>
+                <tr><td><strong>AF<sub>e</sub> / FER<sub>e</sub></strong></td><td>${frac('Iₑ − Iᵤ','Iₑ')} × 100% = ${frac('RR − 1','RR')} × 100%</td><td>% ca bệnh ở <em>nhóm phơi nhiễm</em> dự phòng được nếu bỏ phơi nhiễm.</td></tr>
+                <tr><td><strong>PAR</strong></td><td>I<sub>p</sub> − I<sub>u</sub></td><td>Nguy cơ thặng dư trên toàn quần thể.</td></tr>
+                <tr><td><strong>PAF / FER<sub>pc</sub></strong></td><td>${frac('Iₚ − Iᵤ','Iₚ')} × 100% = ${frac('Pₑ(RR − 1)','1 + Pₑ(RR − 1)')} × 100%</td><td>% ca bệnh trên <em>toàn cộng đồng</em> giảm được nếu loại bỏ phơi nhiễm.</td></tr>
+                <tr><td><strong>Hiệu lực vắc-xin (VE)</strong></td><td>${frac('Iᵤ − Iᵥ','Iᵤ')} × 100% = (1 − RR) × 100%</td><td>% nguy cơ giảm được nhờ vắc-xin (khi RR &lt; 1).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Nghịch lý RR nhỏ nhưng PAF rất lớn</h3>
+          <p>PAF phụ thuộc đồng thời vào <strong>RR</strong> và <strong>tỷ lệ phơi nhiễm P<sub>e</sub></strong> trong cộng đồng. Yếu tố có RR vừa phải (VD hút thuốc thụ động, tăng HA nhẹ) nhưng P<sub>e</sub> rất cao sẽ có PAF lớn hơn nhiều yếu tố có RR = 15 nhưng cực hiếm!</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Bẫy diễn giải OR (Bài báo NEJM 1999 &amp; NHANES I)</h3>
+          <ul>
+            <li><strong>NEJM 1999 (Thông tim):</strong> Da trắng 90,6% vs Da đen 84,7% → <strong>PR/RR = 0,94</strong> (thấp hơn ~6%), nhưng báo cáo <strong>OR = 0,58</strong> khiến truyền thông giật tít "thấp hơn 40%"!</li>
+            <li><strong>NHANES I (Tiểu đường–Tử vong):</strong> 100/189 (52,9%) vs 811/3.151 (25,7%) → <strong>RR = 2,06</strong> nhưng <strong>OR = 3,24</strong>.</li>
+            <li>TUYỆT ĐỐI không dùng từ "nguy cơ/khả năng gấp OR lần" khi tỷ lệ kết cục &gt; 10%.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 4: Đối chiếu 4 Bộ dữ liệu Kinh điển (Rakai, NHANES I, Colditz 1988, ĐH Y Huế)</h3>
+        <ol>
+          <li><strong>Rakai Uganda (Gray 2000):</strong> Cắt BQĐ 18/908 HIV+ vs Chưa cắt 154/4.608 HIV+. Tính RR và OR (lưu ý bệnh hiếm &lt;10%).</li>
+          <li><strong>Colditz 1988 (NEJM):</strong> Đột quỵ ở phụ nữ hút thuốc 49,6 vs không hút 17,7/100.000 PY. Tính RR, RD và AF<sub>e</sub> (%).</li>
+          <li><strong>Hóa chất ĐH Y Dược Huế (1.000.000 dân, 40% phơi nhiễm):</strong> I<sub>e</sub> = 80/100.000, I<sub>u</sub> = 20/100.000, I<sub>p</sub> = 44/100.000. Tính RR, RA, FER<sub>e</sub> và FER<sub>pc</sub>.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr4-in" type="number" step="0.1" placeholder="Nhập FER_pc ĐH Y Huế (%)" style="width:220px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr4-in',54.5,0.2,'pr4-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr4-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr4-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Rakai:</strong> R<sub>1</sub> = 1,98%, R<sub>0</sub> = 3,34% → <strong>RR = 0,59</strong>; <strong>OR = 0,59</strong> (xấp xỉ hoàn hảo vì bệnh &lt;10%).</p>
+          <p><strong>2. Colditz 1988:</strong> RR = 49,6/17,7 = <strong>2,80</strong>; RD = <strong>31,9/100.000 PY</strong>; AF<sub>e</sub> = (49,6−17,7)/49,6 = <strong>64,3%</strong>.</p>
+          <p><strong>3. ĐH Y Huế:</strong> RR = 80/20 = <strong>4,0</strong>; RA = <strong>60/100.000</strong>; FER<sub>e</sub> = 60/80 = <strong>75%</strong>; FER<sub>pc</sub> = (44−20)/44 = <strong>54,54%</strong>.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L4Q1', level:'advanced', q:'Nếu xác suất xảy ra một biến cố là p = 0,20 (20%), thì Độ chênh (Odds) tương ứng của biến cố đó là:', options:['0,20','0,25 (tức 1:4)','0,80','4,00'], answer:1, explain:'Odds = p / (1 − p) = 0,20 / 0,80 = 0,25. (Nguồn: GS. Nguyễn Văn Tuấn & FETP)' },
+      { id:'L4Q2', level:'advanced', q:'Điều kiện nào để Tỷ số chênh (OR) xấp xỉ tốt với Tỷ số nguy cơ (RR)?', options:['Cỡ mẫu trên 1.000 người','Tỷ lệ mắc bệnh (kết cục) hiếm, thường dưới 10%','Tỷ lệ phơi nhiễm bằng 50%','Giá trị p < 0,05'], answer:1, explain:'Khi p < 10%, (1−p) ≈ 1 nên Odds ≈ Risk và OR ≈ RR. (Nguồn: FETP f12 & WHO)' },
+      { id:'L4Q3', level:'advanced', q:'Chỉ số nào sau đây cho biết tỷ lệ phần trăm số ca bệnh trên TOÀN CỘNG ĐỒNG có thể giảm được nếu loại bỏ hoàn toàn yếu tố phơi nhiễm (giả định nhân quả)?', options:['Risk Ratio (RR)','Attributable Fraction among Exposed (AF_e)','Population Attributable Fraction (PAF / FER_pc)','Odds Ratio (OR)'], answer:2, explain:'PAF = (Ip − Iu)/Ip = Pe(RR−1)/[1 + Pe(RR−1)] đo tác động trên toàn quần thể. (Nguồn: WHO & ĐH Y Dược Huế)' },
+      { id:'L4Q4', level:'advanced', q:'Một loại vắc-xin có RR = 0,20 (so sánh nhóm tiêm với nhóm chưa tiêm). Hiệu lực bảo vệ của vắc-xin (VE) là:', options:['20%','80%','50%','120%'], answer:1, explain:'VE = (1 − RR) × 100% = (1 − 0,20) × 100% = 80%. (Nguồn: FETP & WHO)' },
+      { id:'L4Q5', level:'upper', q:'Trong nghiên cứu NHANES I, tỷ lệ tử vong ở nam tiểu đường là 100/189 (52,9%) và không tiểu đường là 811/3.151 (25,7%). Giá trị RR và OR lần lượt là:', options:['RR = 2,06; OR = 2,06','RR = 2,06; OR = 3,24','RR = 3,24; OR = 2,06','RR = 1,50; OR = 1,50'], answer:1, explain:'RR = 52,9/25,7 = 2,06. Odds1 = 100/89 = 1,124; Odds0 = 811/2340 = 0,3466 → OR = 3,24 (phóng đại mạnh vì biến cố >10%). (Nguồn: FETP)' },
+      { id:'L4Q6', level:'upper', q:'Theo Colditz et al. (1988), tỷ suất đột quỵ ở phụ nữ đang hút thuốc là 49,6 và chưa từng hút là 17,7 (trên 100.000 PY). Giá trị AF_e (%) xấp xỉ là:', options:['31,9%','64,3%','28,0%','41,4%'], answer:1, explain:'AF_e = (49,6 − 17,7) / 49,6 × 100% = 31,9 / 49,6 = 64,3%. (Nguồn: WHO Basic Epi)' },
+      { id:'L4Q7', level:'upper', q:'Nghiên cứu Rakai (Uganda) ghi nhận HIV ở nam cắt bao quy đầu là 18/908 (1,98%) và chưa cắt là 154/4.608 (3,34%). Nhận định nào ĐÚNG?', options:['RR = 0,59 và OR = 0,59 (xấp xỉ nhau rất tốt vì tỷ lệ HIV mới mắc <10%)','RR = 0,59 nhưng OR = 0,20','Cắt bao quy đầu làm tăng nguy cơ HIV','Không thể tính RR'], answer:0, explain:'Vì tỷ lệ mới mắc thấp (1,98% và 3,34% < 10%), OR (0,59) xấp xỉ hoàn hảo với RR (0,59). (Nguồn: FETP)' },
+      { id:'L4Q8', level:'upper', q:'Một yếu tố nguy cơ có RR = 4,0 và tỷ lệ phơi nhiễm trong dân số là P_e = 40% (0,40). Tỷ lệ quy thuộc quần thể PAF (FER_pc) bằng bao nhiêu?', options:['75,0%','54,5%','40,0%','25,0%'], answer:1, explain:'PAF = [0,40 × (4 − 1)] / [1 + 0,40 × (4 − 1)] = 1,20 / 2,20 = 54,54%. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L4Q9', level:'expert', q:'Bài báo NEJM 1999 về chỉ định thông tim ghi nhận tỷ lệ ở người da đen là 84,7% và da trắng là 90,6%, cho OR = 0,58 và PR/RR = 0,94. Sai lầm truyền thông kinh điển đã xảy ra là gì?', options:['Báo cáo nhầm p-value','Diễn giải OR = 0,58 thành "người da đen có cơ hội thông tim thấp hơn 42%", trong khi thực tế tỷ lệ chỉ thấp hơn 6% (RR = 0,94)','Không hiệu chỉnh theo tuổi','Dùng mẫu quá nhỏ'], answer:1, explain:'Khi biến cố rất phổ biến (84,7% và 90,6%), OR phóng đại mạnh xa 1; dùng ngôn ngữ xác suất/nguy cơ để diễn giải OR gây hiểu sai nghiêm trọng. (Nguồn: GS. Nguyễn Văn Tuấn)' },
+      { id:'L4Q10', level:'expert', q:'Để ưu tiên ngân sách YTCC nhằm giảm tối đa tổng số ca bệnh tim mạch toàn quốc, nên chọn can thiệp yếu tố nào (giả sử đều có tính nhân quả và chi phí tương đương)?', options:['Yếu tố A: RR = 10,0 nhưng chỉ 0,5% dân số phơi nhiễm','Yếu tố B: RR = 2,2 nhưng 45% dân số phơi nhiễm','Yếu tố A vì RR luôn quyết định tác động cộng đồng','Hai yếu tố có tác động cộng đồng như nhau'], answer:1, explain:'PAF(A) = (0,005×9)/(1+0,045) = 4,3%. PAF(B) = (0,45×1,2)/(1+0,54) = 35,1% (lớn gấp hơn 8 lần!). (Nguồn: WHO & FETP)' },
+      { id:'L4Q11', level:'expert', q:'Đặc tính toán học nào sau đây là ưu điểm đặc biệt của OR so với RR khi ta đảo ngược định nghĩa kết cục (ví dụ từ "gãy xương" sang "không gãy xương")?', options:['RR giữ nguyên giá trị còn OR thay đổi','OR có tính đối xứng (chỉ nghịch đảo độ mạnh không đổi), còn RR bị thay đổi độ mạnh (bất đối xứng)','Cả RR và OR đều bằng 1','Cả hai đều không đổi'], answer:1, explain:'OR(không bệnh) = 1/OR(bệnh) giữ nguyên độ mạnh, trong khi RR thay đổi đáng kể khi đảo ngược kết cục. (Nguồn: GS. Nguyễn Văn Tuấn)' },
+      { id:'L4Q12', level:'expert', q:'Trong một nghiên cứu bệnh–chứng về bệnh hiếm, dù không tính trực tiếp được RR, nhà dịch tễ học VẪN có thể ước lượng PAF (FER_pc) nếu biết thêm thông tin nào?', options:['Tỷ lệ phơi nhiễm trong nhóm chứng (xấp xỉ P_e của quần thể nguồn) và dùng OR thay cho RR trong công thức Levin','Chỉ cần biết tổng số ca bệnh','Chỉ cần biết giá trị p','Không bao giờ ước lượng được PAF từ bệnh–chứng'], answer:0, explain:'Khi bệnh hiếm (OR ≈ RR) và nhóm chứng đại diện quần thể nguồn (P_e ≈ tỷ lệ phơi nhiễm ở chứng), ta thay OR và P_e vào công thức PAF = Pe(OR−1)/[1+Pe(OR−1)]. (Nguồn: ĐH Y Dược Huế & WHO)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 5
+  // ==========================================================================
+  {
+    id: 5, code: '05', short: 'Nghiên cứu Cắt ngang & Chọn mẫu',
+    title: 'Thiết kế và Phân tích Dữ liệu Nghiên cứu Cắt ngang',
+    sources: 'Vietnam FETP (f05), PGS.TS. Lưu Ngọc Hoạt (Bài 5 Chọn mẫu & Cỡ mẫu), ĐH Y Dược Huế, Omolo 2013, WHO 30×7',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Đặc trưng Cắt ngang &amp; Phép đo PR / POR</h3>
+          <p>Đo <strong>đồng thời</strong> phơi nhiễm và bệnh hiện có tại 1 thời điểm ("ảnh chụp nhanh"). Chọn mẫu từ quần thể <strong>KHÔNG dựa vào phơi nhiễm hay bệnh</strong>.</p>
+          <ul>
+            <li><strong>Ứng dụng:</strong> Ước lượng hiện mắc P, khảo sát KAP, lập kế hoạch nguồn lực, điều tra nền (baseline) cho thuần tập, cắt ngang lặp lại theo dõi xu hướng.</li>
+            <li><strong>Phép đo mối liên quan:</strong> <strong>PR</strong> (Prevalence Ratio) và <strong>POR</strong> (Prevalence Odds Ratio). Khi hiện mắc &gt; 10%, ưu tiên báo cáo PR vì POR phóng đại mạnh.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Thiết kế Chọn mẫu &amp; Công thức Cỡ mẫu (Lưu Ngọc Hoạt)</h3>
+          <ul>
+            <li><strong>Chọn mẫu Xác suất:</strong> Ngẫu nhiên đơn (SRS), Hệ thống (k = N/n), Phân tầng (tỷ lệ / không tỷ lệ), Cụm/Chùm (nhân <strong>DEFF</strong>), <strong>Cụm PPS (WHO 30×7)</strong> — tự cân bằng trọng số (self-weighting) nhưng vẫn phải nhân DEFF (~1,5–2).</li>
+            <li><strong>Không xác suất:</strong> Thuận tiện, Chủ đích, Hòn tuyết lăn, Quota, Tình nguyện (không suy luận thống kê ra quần thể).</li>
+          </ul>
+          <div class="formula-box">
+            Sai số tuyệt đối Δ: <strong>n</strong> = Z²<sub>1−α/2</sub> ${frac('p(1−p)','Δ²')} &nbsp;|&nbsp;
+            Sai số tương đối ε (khi p nhỏ): <strong>n</strong> = Z²<sub>1−α/2</sub> ${frac('1−p','p·ε²')} &nbsp;|&nbsp;
+            Quần thể hữu hạn: <strong>n<sub>f</sub></strong> = ${frac('nᵢ · N_f','nᵢ + N_f')}
+          </div>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Hạn chế cốt lõi của Cắt ngang</h3>
+          <ul>
+            <li><strong>Không xác định trình tự thời gian &amp; Đảo ngược nhân quả</strong> (VD uống rượu &amp; QHTD không bảo vệ Tanzania GSHS; vận động &amp; béo phì).</li>
+            <li><strong>Sai lệch chiều dài bệnh (Neyman):</strong> Dễ gặp ca bệnh kéo dài (viêm gan do rượu) hơn ca cấp tính khỏi/chết nhanh (nhồi máu cơ tim, thương hàn).</li>
+          </ul>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ "Nạn cỡ mẫu 384/400" &amp; Lỗi Chọn mẫu</h3>
+          <ul>
+            <li>Không áp máy móc p = 0,5 và Δ = 0,05 cho bệnh hiếm (VD p = 2% mà Δ = 5% thì KTC là 2% ± 5% vô nghĩa → phải dùng sai số tương đối ε).</li>
+            <li>Không phân tích mẫu cụm như mẫu ngẫu nhiên đơn (quên DEFF làm KTC hẹp giả tạo).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 5: Khảo sát HIV Kenya 2010 (Omolo), Quần thể Hữu hạn &amp; PPS 30×7</h3>
+        <ol>
+          <li><strong>Cộng đồng đánh cá Kenya 2010 (Omolo et al.):</strong> Nam 35–44 tuổi: 47/102 HIV+ (46,1%); Nam 15–24 tuổi: 10/105 HIV+ (9,5%). Tính PR và POR.</li>
+          <li><strong>Hiệu chỉnh quần thể hữu hạn (ĐH Y Huế):</strong> Với n<sub>i</sub> = 600, tính n<sub>f</sub> cho Làng A (N = 601 trẻ) và Làng B (N = 300 trẻ).</li>
+          <li><strong>PPS 30×7 WHO:</strong> Huyện có 30.000 dân, chọn 30 cụm → tính khoảng cách mẫu k.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr5-in" type="number" step="0.1" placeholder="Nhập POR Kenya (VD: 8.1)" style="width:220px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr5-in',8.1,0.15,'pr5-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr5-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr5-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Kenya 2010:</strong> PR = 46,1% / 9,5% = <strong>4,85 (~4,8)</strong>; POR = (47×95)/(55×10) = 4465/550 = <strong>8,12 (~8,1)</strong> (POR phóng đại gần gấp đôi PR!).</p>
+          <p><strong>2. Quần thể hữu hạn:</strong> Làng A = (600×601)/1201 = <strong>301 trẻ</strong>; Làng B = (600×300)/900 = <strong>200 trẻ</strong>.</p>
+          <p><strong>3. PPS 30×7:</strong> k = 30.000 / 30 = <strong>1.000</strong>.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L5Q1', level:'advanced', q:'Đặc trưng chọn mẫu giúp nhận diện một nghiên cứu Cắt ngang so với Thuần tập và Bệnh–Chứng là:', options:['Chọn đối tượng dựa trên tình trạng phơi nhiễm','Chọn đối tượng dựa trên tình trạng mắc bệnh','Chọn đối tượng từ quần thể đích theo đặc điểm địa lý/nhân khẩu, KHÔNG dựa vào phơi nhiễm hay bệnh','Phân bổ ngẫu nhiên can thiệp'], answer:2, explain:'Cắt ngang tuyển mẫu từ quần thể chung không phân biệt trước ai phơi nhiễm hay ai mắc bệnh, sau đó mới đo đồng thời cả hai. (Nguồn: FETP f05)' },
+      { id:'L5Q2', level:'advanced', q:'Hạn chế lớn nhất của nghiên cứu cắt ngang khi kiểm định giả thuyết nhân quả là:', options:['Tốn quá nhiều thời gian và chi phí','Không xác định được trình tự thời gian (nguy cơ đảo ngược nhân quả - reverse causality)','Không thể ước lượng tỷ lệ hiện mắc','Không thể khảo sát nhiều biến số cùng lúc'], answer:1, explain:'Do đo phơi nhiễm và bệnh cùng 1 thời điểm, không biết yếu tố nào có trước (VD uống rượu dẫn đến QHTD không bảo vệ hay ngược lại). (Nguồn: FETP f05 & WHO)' },
+      { id:'L5Q3', level:'advanced', q:'Trong điều tra cộng đồng, phương pháp chọn mẫu nào sau đây KHÔNG thuộc nhóm chọn mẫu xác suất?', options:['Chọn mẫu hệ thống','Chọn mẫu phân tầng','Chọn mẫu cụm PPS','Chọn mẫu thuận tiện và chọn mẫu hạn ngạch (Quota)'], answer:3, explain:'Thuận tiện, chủ đích, hòn tuyết lăn, quota là chọn mẫu không xác suất, không tính được xác suất được chọn của từng cá thể. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L5Q4', level:'advanced', q:'Tại sao nghiên cứu cắt ngang kém phù hợp với các bệnh cấp tính ngắn ngày (như nhồi máu cơ tim cấp hoặc thương hàn)?', options:['Vì các bệnh này không có triệu chứng','Vì thời gian mắc bệnh rất ngắn (khỏi nhanh hoặc tử vong nhanh) nên xác suất bắt gặp tại lát cắt thời gian rất thấp (sai lệch chiều dài bệnh)','Vì không có xét nghiệm chẩn đoán','Vì tỷ lệ hiện mắc luôn bằng 100%'], answer:1, explain:'Cắt ngang thiên lệch về các bệnh mạn tính kéo dài (P ≈ I × D̄), dễ bỏ sót bệnh cấp tính ngắn ngày. (Nguồn: FETP f05)' },
+      { id:'L5Q5', level:'upper', q:'Trong khảo sát HIV cộng đồng đánh cá Kenya 2010 (Omolo et al.), hiện mắc HIV ở nam 35–44 tuổi là 46,1% và ở nam 15–24 tuổi là 9,5%, cho PR = 4,85 và POR = 8,12. Thước đo nào nên ưu tiên báo cáo?', options:['POR = 8,12','PR = 4,85 vì tỷ lệ hiện mắc rất cao (46,1%), khiến POR phóng đại quá mức độ chênh lệch thực tế','RR = 4,85','OR = 8,12'], answer:1, explain:'Khi hiện mắc > 10%, POR phóng đại mạnh xa 1 hơn PR; báo cáo PR phản ánh trung thực hơn. (Nguồn: FETP f05)' },
+      { id:'L5Q6', level:'upper', q:'Cỡ mẫu ước lượng cho quần thể vô hạn là n_i = 600. Nếu áp dụng cho Làng B chỉ có tổng cộng N_f = 300 trẻ, cỡ mẫu sau hiệu chỉnh quần thể hữu hạn là:', options:['600 trẻ','300 trẻ','200 trẻ','150 trẻ'], answer:2, explain:'n_f = (n_i × N_f) / (n_i + N_f) = (600 × 300) / (600 + 300) = 180.000 / 900 = 200 trẻ. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L5Q7', level:'upper', q:'Khi thực hiện điều tra cụm PPS 30×7 của WHO trên một huyện có 30.000 dân, khoảng cách mẫu (k) bằng bao nhiêu?', options:['300','1.000','4.285','700'], answer:1, explain:'k = Tổng dân số / Số cụm = 30.000 / 30 = 1.000. (Nguồn: PGS.TS. Lưu Ngọc Hoạt & WHO)' },
+      { id:'L5Q8', level:'upper', q:'Tại sao khi dùng chọn mẫu cụm (Cluster sampling), cỡ mẫu tính được ban đầu phải nhân thêm Hệ số thiết kế (DEFF, thường từ 1,5 đến 2)?', options:['Để bù đắp cho các phiếu hỏng','Vì các cá thể sống trong cùng một cụm có xu hướng giống nhau (tương quan nội cụm), làm giảm lượng thông tin độc lập so với chọn mẫu ngẫu nhiên đơn','Vì chọn mẫu cụm là chọn mẫu không xác suất','Để giảm sai lệch nhớ lại'], answer:1, explain:'Tương quan nội cụm làm tăng phương sai ước lượng, do đó cần nhân DEFF để đạt cùng độ chính xác như SRS. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L5Q9', level:'expert', q:'Một học viên muốn ước lượng tỷ lệ hiện mắc một bệnh hiếm dự kiến p = 2% (0,02) và áp công thức sai số tuyệt đối Δ = 0,05 (ra n ≈ 31). Sai lầm kỹ thuật nghiêm trọng ở đây là gì?', options:['Cỡ mẫu quá lớn gây lãng phí','Sai số tuyệt đối Δ = 5% lớn hơn cả chính tỷ lệ p = 2% cần ước lượng (KTC 2% ± 5% vô nghĩa); bắt buộc phải chuyển sang công thức sai số tương đối ε (VD ε = 0,25 tức ±0,5%)','Quên nhân 2 lần Z','Phải dùng p = 0,5 cho mọi bệnh hiếm'], answer:1, explain:'Theo PGS.TS. Lưu Ngọc Hoạt, khi p nhỏ (<10%), dùng Δ = 0,05 là sai hoàn toàn; phải dùng công thức sai số tương đối ε. (Nguồn: Bài 5 Chọn mẫu & Cỡ mẫu)' },
+      { id:'L5Q10', level:'expert', q:'Ưu điểm toán học nổi bật của kỹ thuật chọn mẫu cụm PPS 2 giai đoạn (như WHO 30×7: chọn cụm tỷ lệ dân số, rồi chọn cố định 7 trẻ/cụm) là gì?', options:['DEFF luôn bằng 1','Mọi trẻ trong quần thể đều có xác suất được chọn bằng nhau (tự cân bằng trọng số - self-weighting), giúp đơn giản hóa phân tích','Không cần biết dân số từng thôn/xã','Loại bỏ hoàn toàn sai lệch không trả lời'], answer:1, explain:'Xác suất chọn mỗi trẻ = (M_i / M) × (7 / M_i) = 7 / M (hằng số), tạo ra mẫu tự cân bằng trọng số. (Nguồn: Lưu Ngọc Hoạt & WHO)' },
+      { id:'L5Q11', level:'expert', q:'Trong tình huống nào sau đây, một nghiên cứu Cắt ngang VẪN có thể gợi ý hợp lý về trình tự thời gian (loại trừ đảo ngược nhân quả)?', options:['Khảo sát mối liên quan giữa thu nhập hiện tại và trầm cảm','Khảo sát mối liên quan giữa nhóm máu ABO hoặc đột biến gen bẩm sinh với ung thư dạ dày','Khảo sát mối liên quan giữa thời gian tập thể dục và béo phì','Khảo sát mối liên quan giữa uống rượu và mất việc làm'], answer:1, explain:'Nhóm máu hoặc gen bẩm sinh là phơi nhiễm cố định từ lúc sinh, không thể bị bệnh ung thư làm thay đổi ngược lại. (Nguồn: FETP & WHO)' },
+      { id:'L5Q12', level:'expert', q:'Hậu quả gì sẽ xảy ra nếu ta phân tích dữ liệu chọn mẫu cụm phức tạp (có DEFF = 2,0) bằng các lệnh thống kê thông thường dành cho mẫu ngẫu nhiên đơn (bỏ qua cấu trúc cụm)?', options:['Khoảng tin cậy 95% bị hẹp giả tạo và giá trị p nhỏ giả tạo (tăng sai lầm loại I)','Khoảng tin cậy 95% bị rộng quá mức','Tỷ lệ hiện mắc P bị sai lệch gấp đôi','Không có bất kỳ ảnh hưởng nào'], answer:0, explain:'Bỏ qua DEFF làm đánh giá thấp sai số chuẩn (SE), dẫn đến KTC 95% hẹp giả tạo và dễ kết luận có YNTK sai (tăng α). (Nguồn: CDC & Lưu Ngọc Hoạt)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 6
+  // ==========================================================================
+  {
+    id: 6, code: '06', short: 'Phân tích Phân tầng & EMM',
+    title: 'Phân tích Phân tầng và Biến đổi Tác động (EMM)',
+    sources: 'Vietnam FETP Intermediate, ĐH Y Hà Nội, WHO Basic Epidemiology (Ch. 2), CDC Field Epi Manual, Hammond 1979',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Phân biệt Rạch ròi: Nhiễu (Confounding) vs Biến đổi Hiệu ứng (EMM)</h3>
+          <div class="table-wrap">
+            <table class="epi-table">
+              <thead><tr><th>Tiêu chí</th><th>Nhiễu (Confounding)</th><th>Biến đổi Hiệu ứng (EMM / Tương tác)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Bản chất</strong></td><td><strong>Sai lệch</strong> cần khử/hiệu chỉnh</td><td><strong>Hiện tượng sinh học thực sự</strong> cần mô tả</td></tr>
+                <tr><td><strong>Khi phân tầng</strong></td><td>Các tầng đồng nhất (OR₁ ≈ OR₂) nhưng khác OR<sub>thô</sub> ≥ 10%</td><td>Các tầng <strong>khác biệt thực chất</strong> (OR₁ ≠ OR₂; Breslow–Day p &lt; 0,05)</td></tr>
+                <tr><td><strong>Cách xử lý</strong></td><td>Tính và báo cáo ước lượng gộp <strong>Mantel–Haenszel</strong></td><td><strong>KHÔNG GỘP!</strong> Báo cáo riêng từng tầng</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. Quy trình 3 Bước &amp; Công thức Mantel–Haenszel</h3>
+          <ol>
+            <li><strong>Kiểm tra EMM trước:</strong> So sánh ước lượng giữa các tầng trên cùng thang đo (kiểm định đồng nhất Breslow–Day).</li>
+            <li><strong>Nếu đồng nhất (không EMM):</strong> Tính ước lượng gộp Mantel–Haenszel.</li>
+            <li><strong>Đánh giá Nhiễu:</strong> So sánh ước lượng thô vs MH; nếu chênh lệch <strong>≥ 10%</strong> (hoặc đảo chiều — <em>Nghịch lý Simpson</em>) → có nhiễu đáng kể, báo cáo ước lượng MH.</li>
+          </ol>
+          <div class="formula-box">
+            <strong>RR<sub>MH</sub></strong> = ${frac('Σ (aᵢ n₀ᵢ / Nᵢ)','Σ (cᵢ n₁ᵢ / Nᵢ)')} &nbsp;&nbsp;|&nbsp;&nbsp;
+            <strong>OR<sub>MH</sub></strong> = ${frac('Σ (aᵢ dᵢ / Nᵢ)','Σ (bᵢ cᵢ / Nᵢ)')}
+          </div>
+          <p><strong>Ứng dụng thực địa (CDC Manual):</strong> Phân tầng để tách 2 món ăn hay ăn kèm nhau (VD bánh rán &amp; sữa) nhằm tìm thủ phạm thật.</p>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Tương tác trên Thang cộng vs Thang nhân</h3>
+          <p><strong>Thang cộng (RD):</strong> Quan trọng nhất cho Y tế công cộng (ngăn nhiều ca nhất). <strong>Thang nhân (RR/OR):</strong> Thường dùng trong mô hình căn nguyên. Hai yếu tố có tác động dương không thể đồng thời không có tương tác trên cả 2 thang đo!</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh</h3>
+          <ul>
+            <li><strong>KHÔNG hiệu chỉnh biến trung gian (Mediator):</strong> VD kiểm soát tăng huyết áp khi nghiên cứu ăn mặn → bệnh mạch vành sẽ làm mất hiệu ứng thật.</li>
+            <li><strong>Không dùng p-value</strong> của biến thứ ba để quyết định có nhiễu hay không (dùng mức thay đổi ≥ 10% và hiểu biết sinh học).</li>
+            <li><strong>Không gộp Mantel–Haenszel khi có EMM mạnh</strong> (che giấu sự thật sinh học).</li>
+            <li>Phân tầng quá nhiều biến khi mẫu nhỏ gây <strong>loãng ô / ô trống</strong> → chuyển sang hồi quy đa biến.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 6: Nghịch lý Simpson (Thuốc A), Cồn–NMCT &amp; Amiăng–Hút thuốc</h3>
+        <ol>
+          <li><strong>Thuốc A vs Giả dược phân tầng Giai đoạn bệnh:</strong> Sớm (3/20 vs 1/10 → RR=1,50); Muộn (9/10 vs 17/20 → RR=1,06); Gộp thô (12/30 vs 18/30 → RR=0,67!). Tính RR<sub>MH</sub>.</li>
+          <li><strong>Cồn – NMCT – Hút thuốc:</strong> Thô OR=2,26; Không hút OR=1,00; Có hút OR=1,00 → kết luận?</li>
+          <li><strong>Hammond 1979 (Ung thư phổi/100.000):</strong> Không–Không=11; Amiăng+=58; Hút thuốc+=123; Cả hai=602. Đánh giá tương tác cộng.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr6-in" type="number" step="0.01" placeholder="Nhập RR_MH Thuốc A (VD: 1.11)" style="width:230px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr6-in',1.11,0.02,'pr6-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr6-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr6-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Thuốc A:</strong> Tử số = (3×10)/30 + (9×20)/30 = 1 + 6 = 7,000. Mẫu số = (1×20)/30 + (17×10)/30 = 0,667 + 5,667 = 6,333 → <strong>RR<sub>MH</sub> = 7,000 / 6,333 = 1,11</strong>. Gộp thô RR=0,67 đảo ngược hoàn toàn kết luận (Nghịch lý Simpson!).</p>
+          <p><strong>2. Cồn–NMCT:</strong> Hút thuốc là <strong>nhiễu hoàn toàn (100%)</strong>, OR<sub>MH</sub> = 1,00.</p>
+          <p><strong>3. Hammond 1979:</strong> Kỳ vọng thang cộng = 11 + (58−11) + (123−11) = 170 ≪ 602 → <strong>Tương tác hiệp lực thang cộng cực mạnh!</strong></p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L6Q1', level:'advanced', q:'Ba tiêu chuẩn BẮT BUỘC để một biến thứ ba (Z) là yếu tố gây nhiễu (Confounder) cho mối liên quan giữa phơi nhiễm E và bệnh D là:', options:['Liên quan E, liên quan D, và nằm trên chuỗi nhân quả E → Z → D','Là yếu tố nguy cơ độc lập của D, liên quan với E trong quần thể nguồn, và KHÔNG nằm trên chuỗi nhân quả giữa E và D','Có p < 0,05 khi so sánh hai nhóm','Làm cho OR ở hai tầng khác nhau rõ rệt'], answer:1, explain:'Yếu tố gây nhiễu phải thỏa đồng thời 3 tiêu chuẩn, đặc biệt KHÔNG được là biến trung gian trên chuỗi nhân quả. (Nguồn: WHO Basic Epi & FETP)' },
+      { id:'L6Q2', level:'advanced', q:'Trong quy trình phân tích phân tầng 3 bước, bước ĐẦU TIÊN cần đánh giá ngay sau khi tính ước lượng riêng từng tầng là gì?', options:['Tính ngay OR Mantel–Haenszel','Kiểm tra xem có Biến đổi hiệu ứng (EMM) hay không bằng cách so sánh ước lượng giữa các tầng','Xóa bỏ tầng có cỡ mẫu nhỏ','Chạy kiểm định t-test'], answer:1, explain:'Phải kiểm tra EMM trước; nếu có EMM mạnh thì không được gộp thành 1 ước lượng Mantel–Haenszel. (Nguồn: FETP & ĐH Y Hà Nội)' },
+      { id:'L6Q3', level:'advanced', q:'Quy tắc thực hành phổ biến trong dịch tễ học để nhận định một yếu tố gây nhiễu đáng kể khi so sánh ước lượng thô với ước lượng Mantel–Haenszel là:', options:['Giá trị p của biến nhiễu < 0,05','Mức thay đổi giữa ước lượng thô và ước lượng hiệu chỉnh (MH) từ 10% trở lên','Cỡ mẫu trên 500 người','OR thô > 2,0'], answer:1, explain:'Đánh giá nhiễu dựa trên độ lớn sự thay đổi ước lượng (thường ≥ 10%), không dựa vào kiểm định p-value của biến nhiễu. (Nguồn: FETP & CDC)' },
+      { id:'L6Q4', level:'advanced', q:'Khi kết quả phân tầng cho thấy tác động của thuốc ở Nam là RR = 0,40 và ở Nữ là RR = 1,10 (kiểm định đồng nhất Breslow–Day p = 0,001), cách xử lý đúng là:', options:['Gộp và báo cáo RR_MH chung cho cả 2 giới','Báo cáo riêng ước lượng cho Nam và Nữ vì giới tính là yếu tố biến đổi tác động (EMM)','Loại bỏ giới tính khỏi phân tích','Chỉ công bố kết quả ở nhóm Nam'], answer:1, explain:'EMM là hiện tượng sinh học thực sự; gộp chung sẽ tạo con số trung bình giả tạo che lấp sự khác biệt. (Nguồn: FETP & ĐH Y Hà Nội)' },
+      { id:'L6Q5', level:'upper', q:'Trong bài toán Thuốc A vs Giả dược phân tầng theo giai đoạn bệnh: Giai đoạn sớm RR = 1,50 (3/20 vs 1/10); Giai đoạn muộn RR = 1,06 (9/10 vs 17/20); Gộp thô RR = 0,67; RR_MH = 1,11. Hiện tượng đảo ngược chiều giữa thô (0,67) và các tầng (>1) gọi là gì?', options:['Ngụy biện sinh thái','Nghịch lý Simpson (Simpson’s Paradox) do nhiễu mạnh bởi giai đoạn bệnh','Hiệu ứng Hawthorne','Sai lệch Berkson'], answer:1, explain:'Giai đoạn bệnh gây nhiễu cực mạnh đến mức làm đảo ngược hướng mối liên quan từ có hại (RR > 1) ở cả 2 tầng thành có vẻ bảo vệ (0,67) khi gộp thô. (Nguồn: ĐH Y Hà Nội)' },
+      { id:'L6Q6', level:'upper', q:'Khi phân tích Cồn và Nhồi máu cơ tim, OR thô = 2,26 (p = 0,006). Khi phân tầng theo Hút thuốc lá: nhóm Không hút OR = 1,00; nhóm Có hút OR = 1,00; OR_MH = 1,00. Kết luận đúng là:', options:['Hút thuốc là yếu tố biến đổi tác động (EMM)','Hút thuốc là yếu tố gây nhiễu hoàn toàn; thực chất cồn không liên quan NMCT sau khi kiểm soát hút thuốc','Cồn làm tăng nguy cơ NMCT 2,26 lần','Cần tăng cỡ mẫu'], answer:1, explain:'Hai tầng hoàn toàn đồng nhất (1,00 vs 1,00) và chênh lệch với thô (2,26) lên tới 126% → nhiễu hoàn toàn. (Nguồn: NCKH Sức khỏe)' },
+      { id:'L6Q7', level:'upper', q:'Trong điều tra ổ dịch ngộ độc thực phẩm (CDC Field Epi Manual), cả "bánh rán" và "sữa" đều có RR cao vì khách thường ăn cả hai cùng lúc. Cách phân tách thủ phạm thật bằng phân tích phân tầng là:', options:['Tính trung bình cộng RR của 2 món','Lập bảng 2×2 cho bánh rán trong 2 tầng: (1) những người CÓ uống sữa và (2) những người KHÔNG uống sữa','Loại bỏ những người ăn cả 2 món','Dùng kiểm định McNemar'], answer:1, explain:'Phân tầng theo món ăn còn lại giúp đánh giá tác động độc lập của từng món (thủ phạm thật sẽ giữ RR cao ở cả 2 tầng). (Nguồn: US CDC Field Epi Manual)' },
+      { id:'L6Q8', level:'upper', q:'Theo dữ liệu Hammond (1979) về tử vong ung thư phổi (/100.000): Không–Không = 11; Amiăng+ = 58; Hút thuốc+ = 123; Cả hai = 602. Mức tử vong kỳ vọng theo mô hình CỘNG thuần túy khi phơi nhiễm cả hai là bao nhiêu?', options:['181','170','602','589'], answer:1, explain:'Kỳ vọng thang cộng = R00 + (R10 − R00) + (R01 − R00) = 11 + (58−11) + (123−11) = 170 ≪ 602 → tương tác hiệp lực thang cộng khổng lồ. (Nguồn: WHO Basic Epi Bảng 1.2)' },
+      { id:'L6Q9', level:'expert', q:'Tại sao trong hoạch định chính sách Y tế công cộng, việc đánh giá Biến đổi tác động (EMM) trên THANG CỘNG (Risk Difference) lại có ý nghĩa thực tiễn lớn hơn thang nhân?', options:['Vì thang cộng dễ tính hơn','Vì tương tác trên thang cộng chỉ ra phân nhóm nào sẽ ngăn chặn được SỐ CA BỆNH TUYỆT ĐỐI nhiều nhất khi can thiệp (tối ưu hóa nguồn lực)','Vì thang nhân không tồn tại trong dịch tễ học','Vì thang cộng không bị ảnh hưởng bởi cỡ mẫu'], answer:1, explain:'Ví dụ trong dữ liệu Hammond 1979, cai thuốc cho công nhân tiếp xúc amiăng giảm tới 544 ca/100.000 (602−58), lớn gấp gần 5 lần so với người không tiếp xúc amiăng (112 ca). (Nguồn: ĐH Y Hà Nội & Rothman)' },
+      { id:'L6Q10', level:'expert', q:'Điều gì xảy ra nếu một nhà nghiên cứu đưa biến Tăng huyết áp vào phân tích phân tầng để "kiểm soát nhiễu" khi đang đánh giá tổng tác động của Ăn mặn lên Bệnh mạch vành?', options:['Giúp ước lượng chính xác hơn','Gây sai lệch hiệu chỉnh quá mức (Overadjustment bias) vì Tăng huyết áp là biến trung gian trên chuỗi nhân quả, làm triệt tiêu tác động thật của ăn mặn','Giúp phát hiện EMM','Làm tăng lực thống kê'], answer:1, explain:'Biến trung gian (Mediator) vi phạm tiêu chuẩn thứ 3 của biến nhiễu; hiệu chỉnh theo nó sẽ chặn đường nhân quả. (Nguồn: WHO & ĐH Y Hà Nội)' },
+      { id:'L6Q11', level:'expert', q:'Hạn chế kỹ thuật lớn nhất của phương pháp phân tích phân tầng Mantel–Haenszel khi muốn kiểm soát đồng thời 5–6 biến nhiễu (tuổi, giới, hút thuốc, BMI, nghề nghiệp...) là gì?', options:['Công thức không áp dụng được cho bệnh–chứng','Gây hiện tượng loãng dữ liệu / nhiều ô trống (sparse data bias) làm ước lượng mất ổn định → cần chuyển sang mô hình hồi quy đa biến','Không thể kiểm soát nhiễu bằng phân tầng','Luôn gây ra Nghịch lý Simpson'], answer:1, explain:'Phân tầng đồng thời nhiều biến chia nhỏ cỡ mẫu thành hàng chục bảng 2×2 có nhiều ô bằng 0. (Nguồn: WHO Basic Epi Ch. 4)' },
+      { id:'L6Q12', level:'expert', q:'Nếu hai yếu tố nguy cơ E và Z đều có tác động dương (RR_10 > 1 và RR_01 > 1) và KHÔNG có tương tác trên thang nhân (RR_11 = RR_10 × RR_01), thì trên thang cộng chúng sẽ:', options:['Cũng không có tương tác','Chắc chắn có tương tác dương (hiệp lực) trên thang cộng','Có tương tác đối lập trên thang cộng','Không thể xác định'], answer:1, explain:'Về mặt toán học, khi cả 2 yếu tố đều làm tăng nguy cơ, mô hình nhân thuần túy luôn tạo ra RD_11 > RD_10 + RD_01 (tương tác cộng dương). (Nguồn: DTH Nâng cao HMU)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 7
+  // ==========================================================================
+  {
+    id: 7, code: '07', short: 'Sai số & Kiểm soát Sai lệch',
+    title: 'Sai số và Một số Biện pháp Kiểm soát',
+    sources: 'Vietnam FETP, ĐH Y Hà Nội, WHO Basic Epidemiology (Ch. 3, Bảng 2.9), ĐH Y Dược Huế (Kappa, Rogan–Gladen), NCKH Sức khỏe',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Sai số Ngẫu nhiên vs Sai số Hệ thống (Bias) &amp; Hệ số Kappa</h3>
+          <ul>
+            <li><strong>Sai số ngẫu nhiên (Random error):</strong> Ảnh hưởng <em>độ chính xác/độ tin cậy (Precision)</em>; <strong>giảm được bằng tăng cỡ mẫu</strong>.</li>
+            <li><strong>Sai số hệ thống (Bias):</strong> Ảnh hưởng <em>tính giá trị nội tại (Internal validity)</em>; <strong>KHÔNG giảm khi tăng cỡ mẫu</strong>.</li>
+            <li><strong>Hệ số Kappa (κ):</strong> Đo độ đồng thuận (tính lặp lại) vượt trên sự trùng hợp ngẫu nhiên: &nbsp; <strong>κ = ${frac('p₀ − p_c','1 − p_c')}</strong>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Phân loại Sai lệch &amp; Biện pháp Kiểm soát</h3>
+          <ul>
+            <li><strong>Sai lệch chọn lựa (Selection bias):</strong> <em>Berkson</em> (nhập viện khác biệt), <em>Neyman</em> (hiện mắc–mới mắc), <em>Hiệu ứng công nhân khỏe mạnh</em>, <em>Không hưởng ứng</em>, <em>Mất theo dõi khác biệt</em>.</li>
+            <li><strong>Sai lệch thông tin (Information bias):</strong> <em>Nhớ lại (Recall)</em>, <em>Quan sát/Phỏng vấn</em>, <em>Hiệu ứng Hawthorne</em>. Phân loại sai <strong>không khác biệt</strong> thường kéo RR/OR <strong>về phía 1</strong>; phân loại sai <strong>có khác biệt</strong> kéo theo bất kỳ hướng nào.</li>
+            <li><strong>Kiểm soát ở Thiết kế:</strong> Ngẫu nhiên hóa (duy nhất kiểm soát cả nhiễu chưa biết), giới hạn, ghép cặp, làm mù đơn/kép, chọn ca mới mắc, chuẩn hóa công cụ/tập huấn.</li>
+            <li><strong>Kiểm soát ở Phân tích:</strong> Phân tầng, hồi quy đa biến, <strong>Chuẩn hóa trực tiếp</strong> (áp tỷ suất QT NC vào QT chuẩn) vs <strong>Chuẩn hóa gián tiếp</strong> (tính SMR = O/E), và <strong>Rogan–Gladen: T = ${frac('T₀ + Sp − 1','Se + Sp − 1')}</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Tính giá trị Nội tại vs Ngoại suy</h3>
+          <p><strong>Tính giá trị nội tại (Internal validity)</strong> là điều kiện CẦN nhưng chưa đủ cho <strong>tính giá trị ngoại suy (External validity)</strong>. Một nghiên cứu có sai lệch nội tại nặng thì không thể ngoại suy ra cộng đồng dù cỡ mẫu rất lớn.</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh</h3>
+          <ul>
+            <li><strong>Nghĩ tăng cỡ mẫu sẽ khử được Bias:</strong> Chỉ làm "sai một cách chính xác hơn"!</li>
+            <li><strong>Ghép cặp quá mức (Overmatching):</strong> Ghép cặp theo yếu tố liên quan chặt với phơi nhiễm làm mất khả năng khảo sát yếu tố đó và giảm lực mẫu.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 7: Berkson, Chuẩn hóa WHO (Brazil vs Phần Lan), Kappa &amp; Rogan–Gladen</h3>
+        <ol>
+          <li><strong>Berkson (NCKH Sức khỏe):</strong> Cơ xương &amp; Hô hấp: cộng đồng OR = 1,06 vs bệnh viện OR = 4,06. Giải thích cơ chế.</li>
+          <li><strong>Chuẩn hóa trực tiếp (WHO Bảng 2.9):</strong> Tử vong tim mạch 2002: Phần Lan thô 240 vs Brazil thô 79; sau chuẩn hóa tuổi: Phần Lan 120 vs Brazil 118. Vì sao chênh lệch thô gấp 3 lần lại gần biến mất?</li>
+          <li><strong>Rogan–Gladen (ĐH Y Huế tr. 70):</strong> Tăng huyết áp quan sát T<sub>0</sub> = 24,7%, máy đo có Se = 93%, Sp = 91,1%. Tính tỷ lệ hiện mắc thật T (%).</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr7-in" type="number" step="0.1" placeholder="Nhập T thật Rogan–Gladen (%)" style="width:230px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr7-in',18.8,0.2,'pr7-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr7-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr7-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Berkson:</strong> Người mắc đồng thời cả 2 bệnh có xác suất nhập viện cao hơn hẳn người chỉ mắc 1 bệnh → tạo mối liên quan giả tạo OR = 4,06 trong mẫu bệnh viện.</p>
+          <p><strong>2. WHO Bảng 2.9:</strong> Phần Lan có cơ cấu dân số già hơn nhiều so với Brazil; khi khử nhiễu do tuổi bằng chuẩn hóa trực tiếp, nguy cơ tử vong tim mạch thực sự của 2 nước gần bằng nhau (120 vs 118).</p>
+          <p><strong>3. Rogan–Gladen:</strong> T = (0,247 + 0,911 − 1) / (0,93 + 0,911 − 1) = 0,158 / 0,841 = <strong>18,8%</strong>.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L7Q1', level:'advanced', q:'Biện pháp nào sau đây có thể làm giảm SAI SỐ NGẪU NHIÊN nhưng KHÔNG thể làm giảm SAI SỐ HỆ THỐNG (Bias)?', options:['Làm mù kép','Tăng cỡ mẫu nghiên cứu (n)','Chuẩn hóa bộ câu hỏi','Chọn ca bệnh mới mắc'], answer:1, explain:'Tăng cỡ mẫu thu hẹp khoảng tin cậy (giảm sai số ngẫu nhiên) nhưng hoàn toàn không khử được sai lệch hệ thống. (Nguồn: WHO Basic Epi Ch. 3)' },
+      { id:'L7Q2', level:'advanced', q:'Hiện tượng các bà mẹ sinh con bị dị tật bẩm sinh thường cố gắng nhớ kỹ hơn về các loại thuốc đã uống trong thai kỳ so với các bà mẹ sinh con khỏe mạnh là ví dụ của:', options:['Sai lệch chọn lựa (Selection bias)','Sai lệch nhớ lại (Recall bias — một dạng phân loại sai có khác biệt)','Hiệu ứng công nhân khỏe mạnh','Sai lệch Berkson'], answer:1, explain:'Mức độ nhớ lại phơi nhiễm khác nhau giữa nhóm bệnh và nhóm chứng tạo ra Recall bias. (Nguồn: WHO & FETP)' },
+      { id:'L7Q3', level:'advanced', q:'Hiệu ứng Hawthorne xảy ra trong nghiên cứu dịch tễ học khi nào?', options:['Khi đối tượng nghiên cứu thay đổi hành vi của họ đơn thuần vì biết mình đang được quan sát/theo dõi','Khi công nhân khỏe mạnh hơn dân số chung','Khi mất dấu trên 20% đối tượng','Khi máy đo bị lệch chuẩn'], answer:0, explain:'Hiệu ứng Hawthorne là sai lệch thông tin do đối tượng tự thay đổi hành vi khi nhận thức được việc bị theo dõi. (Nguồn: ĐH Y Hà Nội)' },
+      { id:'L7Q4', level:'advanced', q:'Để kiểm soát sai lệch quan sát/phỏng vấn trong thử nghiệm lâm sàng, biện pháp thiết kế hữu hiệu nhất là:', options:['Tăng cỡ mẫu gấp đôi','Làm mù kép (Double blinding — cả người tham gia và người đánh giá đều không biết phân nhóm)','Phân tích phân tầng','Chọn mẫu thuận tiện'], answer:1, explain:'Làm mù kép ngăn chặn kỳ vọng chủ quan của cả bệnh nhân lẫn bác sĩ đánh giá làm sai lệch kết quả. (Nguồn: WHO Basic Epi)' },
+      { id:'L7Q5', level:'upper', q:'Nghiên cứu bệnh cơ xương và bệnh hô hấp cho OR = 1,06 ở cộng đồng nhưng OR = 4,06 khi lấy mẫu tại bệnh viện. Đây là minh họa kinh điển của:', options:['Sai lệch Neyman','Sai lệch Berkson (tỷ suất nhập viện khác nhau)','Sai lệch nhớ lại','Ngụy biện sinh thái'], answer:1, explain:'Sai lệch Berkson xảy ra trong nghiên cứu bệnh–chứng tại bệnh viện khi xác suất nhập viện phụ thuộc vào cả phơi nhiễm và bệnh. (Nguồn: NCKH Sức khỏe)' },
+      { id:'L7Q6', level:'upper', q:'Trong dữ liệu WHO (Bảng 2.9), tử vong tim mạch thô ở Phần Lan (240) cao gấp 3 lần Brazil (79), nhưng sau khi chuẩn hóa trực tiếp theo tuổi thì Phần Lan (120) gần bằng Brazil (118). Lý do là:', options:['Chất lượng y tế Brazil kém hơn','Dân số Phần Lan già hơn nhiều so với Brazil nên tỷ suất thô bị nhiễu mạnh bởi cấu trúc tuổi','Brazil báo cáo thiếu số liệu','Phần Lan có cỡ mẫu nhỏ hơn'], answer:1, explain:'Chuẩn hóa trực tiếp áp tỷ suất đặc hiệu theo tuổi của 2 nước lên cùng 1 quần thể chuẩn để loại bỏ nhiễu do tuổi. (Nguồn: WHO Basic Epi Bảng 2.9)' },
+      { id:'L7Q7', level:'upper', q:'Khảo sát tăng huyết áp bằng máy đo có Se = 93% và Sp = 91,1% cho tỷ lệ hiện mắc quan sát T0 = 24,7%. Theo công thức Rogan–Gladen, tỷ lệ hiện mắc thật (T) là:', options:['24,7%','18,8%','30,1%','15,8%'], answer:1, explain:'T = (T0 + Sp − 1)/(Se + Sp − 1) = (0,247 + 0,911 − 1)/(0,93 + 0,911 − 1) = 0,158 / 0,841 = 18,8%. (Nguồn: ĐH Y Dược Huế tr. 70)' },
+      { id:'L7Q8', level:'upper', q:'Hai bác sĩ đọc 100 mẫu máu ẩn trong phân (tổng biên giống hệt 60/28/12) nhưng chỉ đồng thuận trên đường chéo chính 50 mẫu (p0 = 0,50; pc = 0,4528). Hệ số Kappa (κ) bằng:', options:['0,500','0,086 (đồng thuận cực kém)','0,860','0,453'], answer:1, explain:'κ = (0,50 − 0,4528) / (1 − 0,4528) = 0,0472 / 0,5472 = 0,086. (Nguồn: ĐH Y Dược Huế tr. 45–46)' },
+      { id:'L7Q9', level:'expert', q:'Khi có phân loại sai KHÔNG khác biệt (Non-differential misclassification) đối với một biến phơi nhiễm nhị phân, ước lượng RR/OR thường bị sai lệch theo hướng nào?', options:['Luôn phóng đại xa khỏi 1','Thường bị kéo về phía giá trị không (1,0 — ước lượng thấp hơn thực tế)','Luôn đảo ngược dấu','Không thay đổi'], answer:1, explain:'Phân loại sai không khác biệt làm mờ sự khác biệt giữa 2 nhóm, kéo ước lượng về phía 1. (Nguồn: WHO & ĐH Y Hà Nội)' },
+      { id:'L7Q10', level:'expert', q:'Biện pháp DUY NHẤT trong các kỹ thuật kiểm soát nhiễu có khả năng kiểm soát được cả những yếu tố nhiễu CHƯA BIẾT (hoặc không đo được) là:', options:['Hồi quy Logistic đa biến','Phân tầng Mantel–Haenszel','Ngẫu nhiên hóa (Randomization) trong mẫu đủ lớn','Ghép cặp từng cá thể'], answer:2, explain:'Chỉ có phân bổ ngẫu nhiên trong mẫu đủ lớn mới phân bố đều cả các yếu tố nhiễu chưa biết vào 2 nhóm. (Nguồn: WHO Basic Epi)' },
+      { id:'L7Q11', level:'expert', q:'Khi nào nên dùng Chuẩn hóa gián tiếp (tính SMR) thay vì Chuẩn hóa trực tiếp?', options:['Khi muốn so sánh trực tiếp 2 quốc gia có dân số rất lớn','Khi cỡ mẫu từng nhóm tuổi của quần thể nghiên cứu nhỏ (tỷ suất đặc hiệu không ổn định) hoặc không có tỷ suất đặc hiệu theo tuổi của quần thể nghiên cứu','Khi không có tỷ suất của quần thể chuẩn','Khi muốn loại bỏ sai lệch nhớ lại'], answer:1, explain:'Chuẩn hóa gián tiếp lấy tỷ suất ổn định của quần thể chuẩn nhân với dân số từng nhóm tuổi của quần thể nghiên cứu để tính số tử vong mong đợi (E), rồi tính SMR = O/E. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L7Q12', level:'expert', q:'Hậu quả của hiện tượng "Ghép cặp quá mức" (Overmatching — ghép cặp theo biến liên quan chặt với phơi nhiễm) trong nghiên cứu bệnh–chứng là gì?', options:['Làm tăng mạnh lực thống kê','Làm mất khả năng khảo sát yếu tố đó, giảm số cặp bất xứng và giảm hiệu quả thống kê','Loại bỏ hoàn toàn sai lệch thông tin','Biến OR thành RR'], answer:1, explain:'Ghép cặp quá mức làm ca bệnh và ca chứng quá giống nhau về phơi nhiễm, làm tăng cặp tương xứng và giảm lực mẫu. (Nguồn: ĐH Y Hà Nội)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 8
+  // ==========================================================================
+  {
+    id: 8, code: '08', short: 'Suy luận Nhân quả & DAGs',
+    title: 'Suy luận Nhân quả',
+    sources: 'Vietnam FETP (h02), WHO Basic Epidemiology (Ch. 5), Bradford Hill (1965), Rothman Causal Pies, DAGs',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Sáu Giải thích cho 1 Mối liên quan (FETP h02) &amp; Mô hình Nhân quả</h3>
+          <p>Trước khi kết luận RR = 2,1 là <strong>nhân quả thực sự (6)</strong>, phải loại trừ 5 giải thích thay thế: (1) Tình cờ, (2) Sai lệch chọn, (3) Sai lệch thông tin, (4) Nhiễu, (5) Sai sót điều tra viên.</p>
+          <ul>
+            <li><strong>Bánh nhân quả Rothman:</strong> <em>Nguyên nhân Cần</em> (có mặt trong mọi bánh — VD <em>M. tuberculosis</em> với lao), <em>Nguyên nhân Đủ</em> (tổ hợp chắc chắn gây bệnh), <em>Nguyên nhân Cấu phần</em> (loại bỏ 1 mảnh quan trọng đủ phá vỡ bánh nhân quả!).</li>
+            <li><strong>Định đề Henle–Koch:</strong> Phù hợp bệnh truyền nhiễm cổ điển nhưng bất lực trước bệnh không lây đa nguyên nhân.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Chín Tiêu chí Bradford Hill (1965) &amp; Biểu đồ DAGs</h3>
+          <p><strong>9 Tiêu chí Bradford Hill:</strong> (1) <strong>Trình tự thời gian (DUY NHẤT BẮT BUỘC)</strong>, (2) Độ mạnh, (3) Nhất quán, (4) Đặc hiệu (yếu nhất), (5) Liều–đáp ứng, (6) Hợp lý sinh học, (7) Phù hợp tri thức (Coherence), (8) Bằng chứng thực nghiệm, (9) Tương tự. <em>(5 tiêu chí thực địa FETP cốt lõi: Thời gian, Độ mạnh, Liều–đáp ứng, Nhất quán, Hợp lý sinh học).</em></p>
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="box-note" style="margin:0;"><strong>Confounder (Fork)</strong><br/><code>E ← C → D</code><br/>PHẢI hiệu chỉnh C để đóng đường cửa sau.</div>
+            <div class="box-core" style="margin:0;"><strong>Mediator (Chain)</strong><br/><code>E → M → D</code><br/>KHÔNG hiệu chỉnh M khi đo tổng tác động.</div>
+            <div class="box-avoid" style="margin:0;"><strong>Collider</strong><br/><code>E → S ← D</code><br/>Đường tự đóng; KHÔNG hiệu chỉnh/lọc theo S!</div>
+          </div>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 4 Quy tắc Quy nạp Mill / MacMahon</h3>
+          <p>Phân biệt (Difference), Đồng thuận (Agreement), Đồng biến / Liều–đáp ứng (Concomitant variation), Tương đồng (Analogy).</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh</h3>
+          <ul>
+            <li>Coi 9 tiêu chí Bradford Hill là "bảng điểm bắt buộc" — chỉ <strong>Trình tự thời gian</strong> là điều kiện cần tuyệt đối.</li>
+            <li>Đồng nhất p-value nhỏ với bằng chứng nhân quả.</li>
+            <li><strong>Mở Collider trong DAG:</strong> Lọc hoặc hiệu chỉnh theo hậu quả chung của E và D (VD nhập viện) sẽ tạo ra sai lệch chọn giả tạo (Berkson/Collider bias).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 8: Phân tích DAGs &amp; Bánh Nhân quả Rothman (Bệnh Lao)</h3>
+        <p>Xác định vai trò biến thứ 3 (Confounder / Mediator / Collider) và quyết định CÓ hay KHÔNG hiệu chỉnh:</p>
+        <ol>
+          <li>Ăn mặn → <strong>Tăng huyết áp</strong> → Bệnh mạch vành.</li>
+          <li>Uống cà phê ← <strong>Hút thuốc lá</strong> → Bệnh mạch vành.</li>
+          <li>Bệnh cơ xương → <strong>Nhập viện</strong> ← Bệnh hô hấp.</li>
+        </ol>
+        <button class="btn btn-primary btn-sm" onclick="toggleId('pr8-sol')">Xem phân tích</button>
+        <div id="pr8-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Tăng huyết áp = Mediator</strong> → <strong>KHÔNG hiệu chỉnh</strong> khi ước lượng tổng tác động.</p>
+          <p><strong>2. Hút thuốc lá = Confounder</strong> → <strong>CÓ hiệu chỉnh</strong> để đóng đường cửa sau.</p>
+          <p><strong>3. Nhập viện = Collider</strong> → <strong>KHÔNG hiệu chỉnh / không chỉ chọn mẫu trong viện</strong> (tránh mở đường Collider/Berkson bias).</p>
+          <p><em>Bánh nhân quả Lao:</em> <em>M. tuberculosis</em> là Nguyên nhân Cần; suy dinh dưỡng, nhà chật chội, HIV là các Nguyên nhân Cấu phần. Cải thiện dinh dưỡng/nhà ở phá vỡ nhiều bánh nhân quả mà không cần đợi diệt sạch hoàn toàn vi khuẩn lao.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L8Q1', level:'advanced', q:'Trong 9 tiêu chí suy luận nhân quả của Bradford Hill (1965), tiêu chí DUY NHẤT bắt buộc tuyệt đối là:', options:['Độ mạnh của mối liên quan','Tính đặc hiệu','Trình tự thời gian (phơi nhiễm có trước bệnh)','Bằng chứng thực nghiệm'], answer:2, explain:'Nguyên nhân bắt buộc phải đi trước hậu quả; mọi tiêu chí khác chỉ mang tính củng cố. (Nguồn: WHO Basic Epi Ch. 5)' },
+      { id:'L8Q2', level:'advanced', q:'Theo mô hình Bánh nhân quả của Rothman, vi khuẩn Mycobacterium tuberculosis đối với bệnh Lao là:', options:['Nguyên nhân đủ','Nguyên nhân cần nhưng không đủ','Không cần cũng không đủ','Chỉ là yếu tố gây nhiễu'], answer:1, explain:'Mọi bánh nhân quả gây lao đều phải có M. tuberculosis (cần), nhưng một mình vi khuẩn chưa chắc gây phát bệnh nếu thiếu các cấu phần khác (không đủ). (Nguồn: WHO Ch. 5)' },
+      { id:'L8Q3', level:'advanced', q:'Trước khi kết luận một mối liên quan quan sát được (RR = 2,1) là nhân quả thực sự, khung FETP (h02) yêu cầu loại trừ 5 giải thích thay thế nào?', options:['Tình cờ, Sai lệch chọn, Sai lệch thông tin, Nhiễu, Sai sót điều tra viên','Chỉ cần loại trừ tình cờ (p < 0,05)','Chỉ cần loại trừ nhiễu','Chỉ cần lặp lại nghiên cứu'], answer:0, explain:'6 cách giải thích một mối liên quan gồm 5 lỗi/sai lệch và 1 nhân quả thực sự. (Nguồn: Vietnam FETP h02)' },
+      { id:'L8Q4', level:'advanced', q:'Tiêu chí nào trong 9 tiêu chí Bradford Hill thường được coi là YẾU NHẤT khi áp dụng cho các bệnh không lây nhiễm đa nguyên nhân (như hút thuốc lá gây hàng chục bệnh)?', options:['Trình tự thời gian','Tính đặc hiệu (Specificity)','Liều–đáp ứng','Tính nhất quán'], answer:1, explain:'Một phơi nhiễm như hút thuốc gây nhiều bệnh khác nhau không hề bác bỏ vai trò nhân quả của nó. (Nguồn: WHO Basic Epi)' },
+      { id:'L8Q5', level:'upper', q:'Trong nghiên cứu Doll & Hill trên bác sĩ Anh, tỷ lệ tử vong do ung thư phổi tăng dần đều từ nhóm không hút → hút 1–14 điếu → 15–24 điếu → ≥25 điếu/ngày. Đây là minh họa cho tiêu chí Bradford Hill nào?', options:['Tính đặc hiệu','Mối quan hệ liều–đáp ứng (Biological gradient)','Tính tương tự','Trình tự thời gian'], answer:1, explain:'Nguy cơ tăng theo liều lượng/thời gian phơi nhiễm củng cố mạnh mẽ suy luận nhân quả. (Nguồn: WHO Basic Epi)' },
+      { id:'L8Q6', level:'upper', q:'Ý nghĩa thực tiễn quan trọng nhất của mô hình Bánh nhân quả Rothman đối với Y tế công cộng là gì?', options:['Phải tìm ra 100% mọi nguyên nhân cấu phần mới có thể phòng bệnh','Chỉ cần loại bỏ một nguyên nhân cấu phần quan trọng là đủ phá vỡ nhiều bánh nhân quả và ngăn chặn bệnh trong cộng đồng','Bệnh truyền nhiễm không cần nguyên nhân cần','Mọi bệnh chỉ có 1 bánh nhân quả duy nhất'], answer:1, explain:'VD: John Snow tháo tay cầm bơm nước phố Broad năm 1854 đã chặn dịch tả trước cả khi phát hiện ra phẩy khuẩn tả! (Nguồn: WHO & FETP)' },
+      { id:'L8Q7', level:'upper', q:'Trên Biểu đồ định hướng không chu trình (DAG), cấu trúc E ← C → D biểu diễn vai trò nào của biến C?', options:['Biến trung gian (Mediator)','Biến nhiễu (Confounder / Fork)','Biến va chạm (Collider)','Biến độc lập hoàn toàn'], answer:1, explain:'C là nguyên nhân chung của cả E và D (đường cửa sau mở), cần hiệu chỉnh C để đóng đường nhiễu. (Nguồn: DTH Nâng cao)' },
+      { id:'L8Q8', level:'upper', q:'Tại sao Định đề Henle–Koch không đủ để suy luận nhân quả cho bệnh tim mạch hoặc ung thư phổi?', options:['Vì không có phòng xét nghiệm','Vì các bệnh này mang tính đa nguyên nhân, không có một tác nhân vi sinh duy nhất có thể phân lập và cấy truyền thuần khiết','Vì bệnh không lây không có trình tự thời gian','Vì Henle–Koch chỉ áp dụng cho động vật'], answer:1, explain:'Định đề Henle–Koch đòi hỏi mối quan hệ 1 tác nhân – 1 bệnh, không phù hợp bệnh mạn tính đa nguyên nhân. (Nguồn: WHO Ch. 5)' },
+      { id:'L8Q9', level:'expert', q:'Trên DAG có cấu trúc va chạm (Collider): Bệnh cơ xương (E) → Nhập viện (S) ← Bệnh hô hấp (D). Điều gì xảy ra nếu ta hiệu chỉnh hoặc chỉ lấy mẫu trong nhóm Nhập viện (S = 1)?', options:['Đóng đường cửa sau và loại bỏ nhiễu','Mở ra đường liên kết giả tạo giữa E và D (Collider bias / cơ chế của sai lệch Berkson)','Làm tăng tính giá trị nội tại','Không ảnh hưởng đến OR'], answer:1, explain:'Đường chứa Collider vốn tự đóng; điều kiện hóa theo Collider sẽ MỞ đường và tạo mối liên quan giả tạo. (Nguồn: DTH Nâng cao)' },
+      { id:'L8Q10', level:'expert', q:'Phát biểu nào sau đây về mối liên hệ giữa giá trị p và suy luận nhân quả là CHÍNH XÁC NHẤT?', options:['Giá trị p < 0,0001 chứng minh chắc chắn mối liên quan là nhân quả','Giá trị p nhỏ chỉ giúp loại trừ vai trò của yếu tố tình cờ (ngẫu nhiên), hoàn toàn KHÔNG loại trừ được sai lệch chọn, sai lệch thông tin hay nhiễu','p > 0,05 chứng minh không có nhân quả','Giá trị p thay thế được tiêu chí trình tự thời gian'], answer:1, explain:'Một nghiên cứu có bias nặng và cỡ mẫu lớn vẫn dễ dàng cho p < 0,0001. (Nguồn: FETP h02 & WHO)' },
+      { id:'L8Q11', level:'expert', q:'Trong nghiên cứu can thiệp muối i-ốt tại Akron, Ohio (1924) làm giảm mạnh bướu cổ ở học sinh, bằng chứng này đáp ứng tiêu chí nào của Bradford Hill?', options:['Tính đặc hiệu','Bằng chứng thực nghiệm / tính thuận nghịch (Experiment)','Tính tương tự','Liều–đáp ứng'], answer:1, explain:'Khi can thiệp chủ động loại bỏ nguyên nhân (hoặc bổ sung yếu tố thiếu hụt) làm giảm rõ rệt tỷ suất mắc bệnh, đó là bằng chứng thực nghiệm rất mạnh. (Nguồn: WHO Ch. 5)' },
+      { id:'L8Q12', level:'expert', q:'Trên DAG E → M → D, nếu mục tiêu nghiên cứu là ước lượng TỔNG tác động (Total effect) của E lên D, bạn có nên đưa M vào mô hình hồi quy không?', options:['Có, để kiểm soát nhiễu','Không, vì M là biến trung gian (Mediator); đưa M vào sẽ chặn đường nhân quả và gây sai lệch hiệu chỉnh quá mức','Chỉ đưa vào khi M có p < 0,05','Có, nếu cỡ mẫu lớn'], answer:1, explain:'Muốn ước lượng tổng tác động của E lên D thì tuyệt đối không hiệu chỉnh theo biến trung gian M. (Nguồn: DTH Nâng cao)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 9
+  // ==========================================================================
+  {
+    id: 9, code: '09', short: 'Sàng lọc & Định lý Bayes',
+    title: 'Đo lường Tính giá trị của Biện pháp Sàng lọc',
+    sources: 'Vietnam FETP (h02 Slide 71), ĐH Y Dược Huế (tr. 24–25, 70), WHO / Wilson–Jungner, Galen & Gambino',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Bản chất Sàng lọc, Công thức Chuẩn &amp; Định lý Bayes</h3>
+          <p><strong>Sàng lọc (WHO):</strong> Phát hiện sớm bệnh ở quần thể <em>chưa có triệu chứng</em>; không phải chẩn đoán xác định. Tiêu chuẩn <strong>Wilson–Jungner</strong>: bệnh nghiêm trọng, có giai đoạn tiền lâm sàng, điều trị sớm hiệu quả hơn, đủ nguồn lực.</p>
+          <div class="formula-box">
+            <strong>Se</strong> = ${frac('TP','TP+FN')} &nbsp;|&nbsp;
+            <strong>Sp</strong> = ${frac('TN','TN+FP')} &nbsp;|&nbsp;
+            <strong>PPV</strong> = ${frac('Se · p','Se · p + (1−Sp)(1−p)')} &nbsp;|&nbsp;
+            <strong>NPV</strong> = ${frac('Sp(1−p)','Sp(1−p) + (1−Se)p')}
+          </div>
+        </div>
+        <div class="card">
+          <h3>2. Dịch chuyển Ngưỡng cắt &amp; Phối hợp 2 Nghiệm pháp</h3>
+          <ul>
+            <li><strong>Đánh đổi Se–Sp:</strong> Với chỉ số cao là bệnh (huyết áp): <em>hạ ngưỡng</em> → tăng Se, giảm Sp. Với chỉ số thấp là bệnh (Hb thiếu máu): <em>nâng ngưỡng</em> (từ ≤10 lên ≤12 g%) → tăng Se, giảm Sp!</li>
+            <li><strong>Phối hợp Nối tiếp (Serial — VD RPR → FTA-ABS):</strong> Se<sub>net</sub> = Se<sub>1</sub>·Se<sub>2</sub> (<strong>giảm</strong>); Sp<sub>net</sub> = Sp<sub>1</sub> + Sp<sub>2</sub> − Sp<sub>1</sub>Sp<sub>2</sub> (<strong>tăng → tăng PPV</strong>).</li>
+            <li><strong>Phối hợp Song song (Parallel):</strong> Se<sub>net</sub> = Se<sub>1</sub> + Se<sub>2</sub> − Se<sub>1</sub>Se<sub>2</sub> (<strong>tăng → tăng NPV</strong>); Sp<sub>net</sub> = Sp<sub>1</sub>·Sp<sub>2</sub> (<strong>giảm</strong>).</li>
+            <li><strong>Sai số đánh giá sàng lọc:</strong> <em>Lead-time bias</em> (thời gian dẫn trước) &amp; <em>Length-time bias</em> (chiều dài bệnh) → đánh giá hiệu quả bằng giảm <strong>tỷ suất tử vong đặc hiệu</strong>, không dùng sống thêm 5 năm!</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Bài học Kinh điển FETP (h02 Slide 71)</h3>
+          <p>100.000 dân, p = 1%, Se = 95%, Sp = 95% → <strong>PPV chỉ 16,1%</strong> (950 TP vs 4.950 FP!). Tăng Se → 99%: PPV chỉ 16,7%. Tăng Sp → 99%: PPV vọt lên <strong>49,0%</strong>. Sàng lọc nhóm nguy cơ cao p = 5%: PPV đạt <strong>50,0%</strong>!</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Điểm nên tránh</h3>
+          <ul>
+            <li>Nhầm PPV/NPV là đặc tính cố định của bộ kit xét nghiệm (chúng phụ thuộc cực mạnh vào tỷ lệ hiện mắc p!).</li>
+            <li>Hiểu ngược hướng dịch chuyển điểm cắt ở chỉ số thấp là bệnh (như Hemoglobin).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 9: Định lý Bayes (U não trẻ co giật) &amp; Phối hợp 2 Test</h3>
+        <ol>
+          <li><strong>U não trẻ em (ĐH Y Huế):</strong> p = 16/100.000; Se = 30%; tỷ lệ co giật chung = 4/1.000. Tính PPV = P(U não | Co giật) (%).</li>
+          <li><strong>Phối hợp 2 Test:</strong> Test 1 (Se=90%, Sp=80%), Test 2 (Se=85%, Sp=95%). Tính Se<sub>net</sub> và Sp<sub>net</sub> khi phối hợp Nối tiếp và Song song.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr9-in" type="number" step="0.1" placeholder="Nhập PPV u não (%) (VD: 1.2)" style="width:230px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr9-in',1.2,0.1,'pr9-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr9-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr9-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. U não:</strong> PPV = [0,30 × (16/100.000)] / (4/1.000) = 0,012 = <strong>1,2%</strong> (98,8% trẻ co giật không bị u não!).</p>
+          <p><strong>2. Nối tiếp:</strong> Se<sub>net</sub> = 0,90 × 0,85 = <strong>76,5%</strong>; Sp<sub>net</sub> = 0,80 + 0,95 − 0,76 = <strong>99,0%</strong>.<br/>
+          <strong>Song song:</strong> Se<sub>net</sub> = 0,90 + 0,85 − 0,765 = <strong>98,5%</strong>; Sp<sub>net</sub> = 0,80 × 0,95 = <strong>76,0%</strong>.</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L9Q1', level:'advanced', q:'Hai chỉ số nào sau đây là đặc tính NỘI TẠI của nghiệm pháp sàng lọc (ít phụ thuộc vào tỷ lệ hiện mắc p của quần thể)?', options:['PPV và NPV','Độ nhạy (Se) và Độ đặc hiệu (Sp)','PPV và Độ nhạy','NPV và Độ đặc hiệu'], answer:1, explain:'Se và Sp là đặc tính nội tại của test; còn PPV và NPV biến thiên cực mạnh theo tỷ lệ hiện mắc p. (Nguồn: FETP & ĐH Y Huế)' },
+      { id:'L9Q2', level:'advanced', q:'Khi tỷ lệ hiện mắc (p) của một bệnh trong cộng đồng giảm mạnh (ví dụ ngoài mùa dịch), điều gì xảy ra với PPV và NPV của cùng một test xét nghiệm?', options:['PPV tăng mạnh, NPV giảm','PPV giảm mạnh (dương tính giả tăng áp đảo), NPV tăng lên','Cả PPV và NPV đều không đổi','Cả PPV và NPV đều giảm'], answer:1, explain:'Khi p giảm, số người khỏe tăng lên làm FP áp đảo TP → PPV giảm mạnh, trong khi TN áp đảo FN → NPV tăng. (Nguồn: FETP h02)' },
+      { id:'L9Q3', level:'advanced', q:'Theo chiến lược Galen & Gambino, với một bệnh nguy hiểm nhưng có thể chữa khỏi hoàn toàn nếu phát hiện sớm và dương tính giả ít gây hại (như Phenylketonuria sơ sinh), ta cần ưu tiên chọn test có:', options:['Độ nhạy (Se) rất cao để không bỏ sót ca bệnh','Độ đặc hiệu (Sp) rất cao, chấp nhận bỏ sót nhiều ca','PPV = 100%','Chi phí cao nhất'], answer:0, explain:'Ưu tiên Se cao giúp giảm tối đa âm tính giả (FN) để không bỏ lỡ cơ hội điều trị khỏi. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L9Q4', level:'advanced', q:'Trong chẩn đoán thiếu máu bằng Hemoglobin (chỉ số thấp là bệnh), khi nâng ngưỡng cắt từ Hb ≤ 10 g% lên Hb ≤ 12 g% thì Se và Sp thay đổi thế nào?', options:['Se giảm, Sp tăng','Se tăng (95% vs 88%), Sp giảm (88% vs 94%)','Cả Se và Sp đều tăng','Cả Se và Sp đều giảm'], answer:1, explain:'Nâng ngưỡng Hb lên ≤ 12 g% làm nhiều người được xếp vào nhóm dương tính hơn → bắt được nhiều ca bệnh hơn (Se tăng) nhưng tăng dương tính giả (Sp giảm). (Nguồn: ĐH Y Huế)' },
+      { id:'L9Q5', level:'upper', q:'Áp dụng test có Se = 95% và Sp = 95% cho 100.000 người dân có tỷ lệ hiện mắc p = 1%. Giá trị PPV xấp xỉ là:', options:['95,0%','50,0%','16,1%','1,0%'], answer:2, explain:'TP = 950; FP = 5% × 99.000 = 4.950 → PPV = 950 / (950 + 4.950) = 16,1%. (Nguồn: FETP h02 Slide 71)' },
+      { id:'L9Q6', level:'upper', q:'Trong bài toán 100.000 dân (p = 1%) trên, nếu giữ nguyên Se = 95% nhưng nâng Sp từ 95% lên 99%, PPV sẽ tăng từ 16,1% lên bao nhiêu?', options:['16,7%','49,0%','95,0%','99,0%'], answer:1, explain:'TP = 950; FP = 1% × 99.000 = 990 → PPV = 950 / (950 + 990) = 48,97% ≈ 49,0%. (Nguồn: FETP h02 Slide 71)' },
+      { id:'L9Q7', level:'upper', q:'Hai test độc lập có Test 1 (Se=90%, Sp=80%) và Test 2 (Se=85%, Sp=95%). Nếu phối hợp NỐI TIẾP (Serial), Se_net và Sp_net lần lượt là:', options:['Se = 76,5%; Sp = 99,0%','Se = 98,5%; Sp = 76,0%','Se = 87,5%; Sp = 87,5%','Se = 90,0%; Sp = 95,0%'], answer:0, explain:'Nối tiếp: Se = 0,90×0,85 = 76,5%; Sp = 0,80 + 0,95 − (0,80×0,95) = 99,0%. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L9Q8', level:'upper', q:'Với cùng 2 test trên (Test 1: Se=90%, Sp=80%; Test 2: Se=85%, Sp=95%), nếu phối hợp SONG SONG (Parallel), Se_net và Sp_net lần lượt là:', options:['Se = 76,5%; Sp = 99,0%','Se = 98,5%; Sp = 76,0%','Se = 95,0%; Sp = 80,0%','Se = 100%; Sp = 50%'], answer:1, explain:'Song song: Se = 0,90 + 0,85 − (0,90×0,85) = 98,5%; Sp = 0,80×0,95 = 76,0%. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L9Q9', level:'expert', q:'Ở trẻ em, tỷ lệ u não là 16/100.000, độ nhạy triệu chứng co giật là 30%, tỷ lệ co giật chung là 4/1.000. Xác suất một trẻ co giật thực sự bị u não (PPV) là:', options:['30,0%','12,0%','1,2%','0,12%'], answer:2, explain:'Theo Bayes: PPV = [0,30 × (16/100.000)] / (4/1.000) = 0,012 = 1,2%. (Nguồn: ĐH Y Dược Huế)' },
+      { id:'L9Q10', level:'expert', q:'Tại sao tỷ lệ sống thêm 5 năm kể từ lúc chẩn đoán KHÔNG được dùng làm tiêu chuẩn vàng đánh giá hiệu quả chương trình sàng lọc ung thư?', options:['Vì khó theo dõi đủ 5 năm','Vì dễ bị sai lệch thời gian dẫn trước (Lead-time bias) và sai lệch chiều dài (Length-time bias), tạo ảo giác sống lâu hơn dù tử vong quần thể không giảm','Vì tỷ lệ sống thêm 5 năm không tính được phần trăm','Vì sàng lọc chỉ dành cho bệnh truyền nhiễm'], answer:1, explain:'Tiêu chuẩn vàng đánh giá hiệu quả sàng lọc là giảm tỷ suất tử vong đặc hiệu theo bệnh trong RCT. (Nguồn: WHO & ĐH Y Hà Nội)' },
+      { id:'L9Q11', level:'expert', q:'Để nâng cao PPV của một chương trình sàng lọc bệnh hiếm (p = 1%) trong thực tế y tế công cộng, 2 chiến lược hiệu quả nhất là gì?', options:['Chỉ cần tăng cỡ mẫu sàng lọc','Áp dụng sàng lọc có mục tiêu vào nhóm nguy cơ cao (tăng p) và/hoặc phối hợp test nối tiếp để tăng độ đặc hiệu (Sp)','Tăng độ nhạy Se từ 95% lên 99%','Phối hợp test song song'], answer:1, explain:'Trong bệnh hiếm, tăng p (chọn nhóm nguy cơ cao) và tăng Sp (phối hợp nối tiếp) làm tăng PPV vượt trội so với tăng Se. (Nguồn: FETP h02)' },
+      { id:'L9Q12', level:'expert', q:'Khi đánh giá một chương trình sàng lọc định kỳ ung thư vú, việc chương trình dễ phát hiện các khối u tiến triển chậm (tiên lượng vốn tốt) hơn các khối u ác tính tiến triển cực nhanh giữa 2 kỳ sàng lọc gọi là:', options:['Lead-time bias','Length-time bias (Sai lệch chiều dài bệnh)','Recall bias','Berkson bias'], answer:1, explain:'Length-time bias xảy ra vì các ca bệnh có giai đoạn tiền lâm sàng dài (tiến triển chậm) có xác suất bị bắt gặp bởi sàng lọc định kỳ cao hơn nhiều. (Nguồn: WHO)' }
+    ]
+  },
+
+  // ==========================================================================
+  // BÀI 10
+  // ==========================================================================
+  {
+    id: 10, code: '10', short: 'Phân tích Y văn & Liêm chính',
+    title: 'Phân tích Y văn (Critical Appraisal & Truyền thông Khoa học)',
+    sources: 'Vietnam FETP (h09, h14), WHO Basic Epidemiology (Ch. 11), PGS.TS. Lưu Ngọc Hoạt (Lỗi NCYH), ICMJE, Lema 2014',
+    theory: `
+      <div class="prose">
+        <div class="box-core">
+          <h3>1. Tháp Bằng chứng, Đọc Phản biện IMRaD &amp; 6 Tiêu chí Chọn lọc</h3>
+          <p><strong>Tháp bằng chứng:</strong> Meta-analysis / Systematic Review &gt; RCT &gt; Cohort &gt; Case–Control &gt; Cross-sectional &gt; Case series/report &gt; Ý kiến chuyên gia.</p>
+          <ul>
+            <li><strong>6 tiêu chí chọn bài báo:</strong> Cập nhật (5 năm), tính mới, liên quan, trích dẫn cao, chất lượng thiết kế/dữ liệu, uy tín tạp chí/xung đột lợi ích.</li>
+            <li><strong>Cấu trúc IMRaD &amp; Tóm tắt IMRC (150–350 từ):</strong> Cấu trúc song song giữa Phương pháp và Kết quả; khuyến nghị bám sát dữ liệu.</li>
+            <li><strong>Bảng kiểm quốc tế:</strong> CONSORT (RCT), STROBE (Quan sát), PRISMA (Tổng quan hệ thống), STARD (Test chẩn đoán).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Liêm chính Khoa học (ICMJE), Truyền thông SOCO &amp; Lỗi NCYH</h3>
+          <ul>
+            <li><strong>4 tiêu chí đồng tác giả ICMJE (bắt buộc CẢ 4 bằng chữ VÀ):</strong> Đóng góp thiết kế/phân tích, viết/sửa quan trọng, duyệt bản cuối, chịu trách nhiệm toàn bộ.</li>
+            <li><strong>Đạo văn &amp; Trích dẫn Vancouver:</strong> Phân biệt Trích dẫn (Quote — có ngoặc kép), Diễn giải (Paraphrase), Tóm tắt (Summarize).</li>
+            <li><strong>Truyền thông:</strong> IMRD (chuyên môn) vs <strong>SOCO</strong> (công chúng — BRAVO &amp; S.U.C.C.E.S.s); Executive Summary vs Memo.</li>
+            <li><strong>Chỉ số hiệu quả can thiệp (Lưu Ngọc Hoạt):</strong> CSHQ = (P<sub>sau</sub> − P<sub>trước</sub>)/P<sub>trước</sub> × 100%; Hiệu quả CT = CSHQ<sub>CT</sub> − CSHQ<sub>Chứng</sub> (<strong>KHÔNG dùng dấu trị tuyệt đối!</strong>).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    notes: `
+      <div class="prose">
+        <div class="box-note">
+          <h3>📌 Động từ Mục tiêu Nghiên cứu vs Mục tiêu Dự án</h3>
+          <p>Nghiên cứu dùng: <em>Mô tả, Xác định, Phân tích, Đánh giá</em>. Dự án/chương trình mới dùng: <em>Tăng cường, Nâng cao, Giảm tỷ lệ</em>.</p>
+        </div>
+        <div class="box-avoid">
+          <h3>⛔ Các lỗi kinh điển cần tránh khi Phản biện &amp; Viết bài</h3>
+          <ul>
+            <li><strong>TUYỆT ĐỐI không chỉ đọc Abstract</strong> để kết luận hay trích dẫn.</li>
+            <li><strong>Chép-dán nguyên văn có ghi nguồn nhưng không đặt ngoặc kép</strong> vẫn là đạo văn nguyên từ!</li>
+            <li>Đưa kết quả mới vào phần Kết luận hoặc khuyến nghị vượt ngoài phạm vi dữ liệu (VD tóm tắt MDR-TB Kibong'oto Tanzania).</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    practice: `
+      <div class="card prose">
+        <h3>Bài tập 10: Tính Hiệu quả Can thiệp Cộng đồng &amp; Phản biện MDR-TB Tanzania</h3>
+        <ol>
+          <li><strong>Can thiệp nuôi con tốt (Lưu Ngọc Hoạt):</strong> Nhóm can thiệp tăng từ 40% → 70%; Nhóm chứng tăng từ 30% → 55%. Tính CSHQ từng nhóm và Hiệu quả can thiệp (%).</li>
+          <li><strong>Phân loại 3 tình huống đạo văn:</strong> (a) Copy-paste 3 dòng PubMed có ghi nguồn [1] nhưng không ngoặc kép; (b) Viết "giảm 96% lây truyền HIV" không ghi nguồn; (c) Diễn giải bằng câu chữ riêng theo WHO có ghi nguồn.</li>
+        </ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+          <input id="pr10-in" type="number" step="0.1" placeholder="Nhập Hiệu quả CT (%) (VD: -8.3)" style="width:240px;" />
+          <button class="btn btn-primary btn-sm" onclick="checkPr('pr10-in',-8.3,0.5,'pr10-sol')">Kiểm tra</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleId('pr10-sol')">Ẩn/Hiện lời giải</button>
+        </div>
+        <div id="pr10-sol" class="box-core" style="display:none;margin-top:12px;">
+          <p><strong>1. Hiệu quả can thiệp:</strong> CSHQ<sub>CT</sub> = (70−40)/40 = +75,0%; CSHQ<sub>Chứng</sub> = (55−30)/30 = +83,3% → Hiệu quả CT = 75,0% − 83,3% = <strong>−8,3%</strong> (can thiệp thực chất không hiệu quả hơn diễn biến tự nhiên!).</p>
+          <p><strong>2. Đạo văn:</strong> (a) <strong>CÓ</strong> (đạo văn nguyên từ); (b) <strong>CÓ</strong> (thiếu nguồn số liệu cụ thể); (c) <strong>KHÔNG</strong> (diễn giải chuẩn mực có ghi nguồn).</p>
+        </div>
+      </div>
+    `,
+    quiz: [
+      { id:'L10Q1', level:'advanced', q:'Trong tháp phân cấp bằng chứng y học, cấp độ bằng chứng cao nhất là:', options:['Thử nghiệm lâm sàng ngẫu nhiên có đối chứng (RCT) đơn lẻ','Tổng quan hệ thống (Systematic Review) và Phân tích gộp (Meta-analysis)','Nghiên cứu thuần tập tiến cứu','Báo cáo loạt ca bệnh'], answer:1, explain:'Tổng quan hệ thống và Phân tích gộp tổng hợp bằng chứng từ nhiều nghiên cứu chất lượng cao (như RCT) nằm ở đỉnh tháp bằng chứng. (Nguồn: WHO & FETP)' },
+      { id:'L10Q2', level:'advanced', q:'Bảng kiểm báo cáo quốc tế STROBE được thiết kế để thẩm định loại nghiên cứu nào?', options:['Thử nghiệm lâm sàng ngẫu nhiên (RCT)','Nghiên cứu quan sát dịch tễ học (Thuần tập, Bệnh–Chứng, Cắt ngang)','Tổng quan hệ thống và phân tích gộp','Nghiên cứu tính giá trị test chẩn đoán'], answer:1, explain:'STROBE dùng cho nghiên cứu quan sát; CONSORT cho RCT; PRISMA cho tổng quan hệ thống; STARD cho test chẩn đoán. (Nguồn: FETP h14)' },
+      { id:'L10Q3', level:'advanced', q:'Khác biệt cốt lõi giữa cấu trúc truyền thông IMRD và SOCO (Single Overriding Communication Objective) là:', options:['IMRD dành cho báo chí, SOCO dành cho tạp chí khoa học','IMRD dùng cho giới khoa học (đi từ bối cảnh đến kết luận), còn SOCO dùng cho công chúng/lãnh đạo (đưa thông điệp cốt lõi lên đầu theo tiêu chí BRAVO/S.U.C.C.E.S.s)','Hai cấu trúc hoàn toàn giống nhau','SOCO không cần dựa trên dữ liệu'], answer:1, explain:'SOCO đảo ngược hình tháp để công chúng nắm ngay thông điệp hành động quan trọng nhất. (Nguồn: Vietnam FETP h09)' },
+      { id:'L10Q4', level:'advanced', q:'Trong các động từ mục tiêu sau đây, động từ nào thuộc về MỤC TIÊU DỰ ÁN (không nên viết làm mục tiêu nghiên cứu khoa học)?', options:['Mô tả tỷ lệ hiện mắc...','Xác định các yếu tố liên quan...','Đánh giá hiệu quả của can thiệp...','Tăng cường tỷ lệ tiêm chủng và giảm tỷ lệ mắc bệnh...'], answer:3, explain:'"Tăng cường/giảm" là mục tiêu hành động của dự án y tế; nghiên cứu khoa học dùng mô tả, xác định, phân tích, đánh giá. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L10Q5', level:'upper', q:'Một can thiệp cộng đồng ghi nhận tỷ lệ thực hành tốt ở nhóm can thiệp tăng từ 40% lên 70% và ở nhóm chứng tăng từ 30% lên 55%. Hiệu quả can thiệp theo Chỉ số hiệu quả (CSHQ) là:', options:['+15%','+5%','−8,3% (can thiệp không hiệu quả hơn diễn biến ở nhóm chứng)','+75%'], answer:2, explain:'CSHQ_CT = (70−40)/40 = +75%; CSHQ_Chứng = (55−30)/30 = +83,3% → Hiệu quả CT = 75% − 83,3% = −8,3%. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L10Q6', level:'upper', q:'Học viên sao chép nguyên văn 1 đoạn văn từ PubMed vào bài viết, có ghi số trích dẫn [1] nhưng KHÔNG đặt trong dấu ngoặc kép. Hành vi này có bị coi là đạo văn không?', options:['Không, vì đã ghi rõ nguồn [1]','Có, đây là đạo văn nguyên từ (verbatim plagiarism)','Chỉ đạo văn nếu sao chép trên 10 dòng','Không, nếu là tài liệu tiếng Anh dịch sang tiếng Việt'], answer:1, explain:'Trích nguyên văn bắt buộc phải đặt trong ngoặc kép kèm nguồn; nếu không dùng ngoặc kép phải diễn giải bằng ngôn ngữ riêng. (Nguồn: FETP h14)' },
+      { id:'L10Q7', level:'upper', q:'Khi phản biện bản tóm tắt nghiên cứu MDR-TB tại Bệnh viện Kibong’oto, Tanzania (Lema et al. 2014), lỗi nào sau đây là rõ ràng nhất ở phần Kết luận?', options:['Nêu cỡ mẫu 102 bệnh và 102 chứng','Đưa kết quả mới (nhạy cảm kháng sinh) vào Kết luận và thiếu khuyến nghị YTCC bám sát dữ liệu','Sử dụng thiết kế bệnh–chứng','Báo cáo 95% CI'], answer:1, explain:'Không được đưa số liệu/kết quả mới vào phần Kết luận và khuyến nghị phải xuất phát trực tiếp từ kết quả nghiên cứu. (Nguồn: FETP h09)' },
+      { id:'L10Q8', level:'upper', q:'Tại sao trong công thức tính Chỉ số hiệu quả (CSHQ) của can thiệp cộng đồng, PGS.TS. Lưu Ngọc Hoạt nhấn mạnh KHÔNG được dùng dấu trị tuyệt đối?', options:['Vì làm phép tính phức tạp hơn','Vì dùng trị tuyệt đối sẽ biến một can thiệp thất bại (chỉ số đi xuống/âm) thành con số dương giống như thành công','Vì trị tuyệt đối chỉ dùng trong vật lý','Vì không tính được phần trăm'], answer:1, explain:'Giữ đúng dấu âm/dương giúp nhận diện trung thực chiều hướng tác động của can thiệp. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' },
+      { id:'L10Q9', level:'expert', q:'Theo tiêu chuẩn ICMJE, một lãnh đạo chỉ ký công văn hỗ trợ thu thập số liệu tại cơ sở nhưng không tham gia thiết kế, phân tích hay viết bài thì nên được ghi nhận ở đâu?', options:['Đồng tác giả cuối cùng','Đồng tác giả thứ hai','Phần Lời cảm ơn (Acknowledgments) vì không thỏa mãn đồng thời cả 4 tiêu chí ICMJE','Không cần nhắc đến'], answer:2, explain:'ICMJE yêu cầu thỏa mãn CẢ 4 tiêu chí bằng chữ "VÀ"; hỗ trợ hành chính/tài chính chỉ ghi ở Lời cảm ơn. (Nguồn: ICMJE & FETP h14)' },
+      { id:'L10Q10', level:'expert', q:'Tại sao quy tắc vàng trong đọc phản biện y văn là "TUYỆT ĐỐI không chỉ đọc phần Tóm tắt (Abstract) để trích dẫn hoặc áp dụng lâm sàng"?', options:['Vì Abstract thường viết bằng tiếng Anh','Vì Abstract bị giới hạn số từ (150–350 từ) nên thường lược bỏ các hạn chế phương pháp luận, sai lệch, nhiễu và đôi khi phóng đại kết luận vượt quá dữ liệu trong toàn văn','Vì Abstract không có tên tác giả','Vì Abstract không có giá trị p'], answer:1, explain:'Chỉ đọc toàn văn (đặc biệt phần Phương pháp và Kết quả) mới phát hiện được các lỗi thiết kế, bias và nhiễu. (Nguồn: FETP h14)' },
+      { id:'L10Q11', level:'expert', q:'Trong 3 tình huống sau: (1) Copy-paste có nguồn không ngoặc kép; (2) Nêu số liệu cụ thể "giảm 96% lây truyền HIV" không ghi nguồn; (3) Diễn giải ý tưởng theo WHO có ghi nguồn. Tình huống nào KHÔNG phải đạo văn?', options:['Chỉ tình huống (1)','Chỉ tình huống (3)','Tình huống (1) và (3)','Cả 3 tình huống'], answer:1, explain:'Chỉ tình huống (3) diễn giải bằng lời văn riêng kèm trích nguồn là hợp lệ; (1) là đạo văn nguyên từ, (2) là đạo văn số liệu thiếu nguồn. (Nguồn: FETP h14)' },
+      { id:'L10Q12', level:'expert', q:'Khi phản biện một nghiên cứu can thiệp trước–sau có nhóm chứng, nếu kiểm định nền (baseline) cho thấy 2 nhóm đã khác biệt có ý nghĩa thống kê (p < 0,05) ngay từ trước can thiệp, nhà phản biện cần lưu ý điều gì?', options:['Kết quả sau can thiệp chắc chắn chính xác','Hai nhóm không tương đồng ngay từ ban đầu (nguy cơ nhiễu chọn lựa nặng); việc so sánh thô tỷ lệ sau can thiệp sẽ sai lệch và cần hiệu chỉnh theo giá trị nền (như CSHQ hoặc hồi quy đa biến)','Không ảnh hưởng gì nếu cỡ mẫu lớn','Chỉ cần bỏ nhóm chứng đi'], answer:1, explain:'Sự mất cân bằng ở thời điểm nền đe dọa tính giá trị nội tại của đánh giá hiệu quả can thiệp. (Nguồn: PGS.TS. Lưu Ngọc Hoạt)' }
+    ]
+  }
+];
+
+// Flatten all 120 questions for quick access
+const ALL_QUESTIONS = [];
+LESSONS.forEach(l => l.quiz.forEach(q => ALL_QUESTIONS.push({ ...q, lessonId: l.id, lessonCode: l.code, lessonShort: l.short })));
+
+// ============================================================================
+// 3. SIDEBAR & GLOBAL SEARCH
+// ============================================================================
+function updateSidebar() {
+  const doneCount = state.completedLessons.length;
+  const pct = Math.round((doneCount / LESSONS.length) * 100);
+  document.getElementById('sb-lesson-prog').textContent = `${doneCount}/10 (${pct}%)`;
+  document.getElementById('sb-prog-fill').style.width = `${pct}%`;
+
+  let totalRight = 0;
+  ALL_QUESTIONS.forEach(q => { if (state.answers[q.id] === q.answer) totalRight++; });
+  document.getElementById('sb-quiz-prog').textContent = `${totalRight}/${ALL_QUESTIONS.length}`;
+
+  document.getElementById('nav-dashboard').className = 'nav-btn' + (state.view === 'dashboard' ? ' active-teal' : '');
+  document.getElementById('nav-exam').className = 'nav-btn' + (state.view === 'exam' ? ' active' : '');
+  document.getElementById('nav-lab').className = 'nav-btn' + (state.view === 'lab' ? ' active-teal' : '');
+
+  const listEl = document.getElementById('sb-lesson-list');
+  listEl.innerHTML = LESSONS.map(l => {
+    const active = state.view === 'lesson' && state.lessonId === l.id;
+    const done = state.completedLessons.includes(l.id);
+    const right = l.quiz.filter(q => state.answers[q.id] === q.answer).length;
+    return `
+      <button class="nav-btn ${active ? 'active' : ''}" onclick="openLesson(${l.id})">
+        <span class="nav-badge ${done ? 'done' : ''}">${done ? '✓' : l.code}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.short}</span>
+        <span class="nav-meta">${right}/12</span>
+      </button>
+    `;
+  }).join('');
+}
+
+function handleSearch(val) {
+  const dd = document.getElementById('search-dropdown');
+  const q = val.trim().toLowerCase();
+  if (q.length < 2) { dd.classList.remove('open'); return; }
+
+  const results = [];
+  LESSONS.forEach(l => {
+    const plain = (l.title + ' ' + l.theory + ' ' + l.notes).replace(/<[^>]+>/g, ' ').toLowerCase();
+    if (plain.includes(q)) {
+      results.push({ type: 'Bài học', title: `Bài ${l.code}: ${l.title}`, action: `openLesson(${l.id})` });
+    }
+  });
+  ALL_QUESTIONS.forEach(item => {
+    if ((item.q + ' ' + item.explain).toLowerCase().includes(q)) {
+      results.push({ type: `Câu hỏi (${item.id})`, title: item.q.slice(0, 95) + '...', action: `openLessonTab(${item.lessonId}, 'quiz')` });
+    }
+  });
+
+  if (!results.length) {
+    dd.innerHTML = `<div class="search-item" style="color:var(--text-muted);">Không tìm thấy kết quả cho "${val}"</div>`;
+  } else {
+    dd.innerHTML = results.slice(0, 12).map(r => `
+      <button class="search-item" onclick="${r.action}; document.getElementById('search-dropdown').classList.remove('open');">
+        <span class="badge badge-advanced" style="margin-right:6px;">${r.type}</span>
+        <span>${r.title}</span>
+      </button>
+    `).join('');
+  }
+  dd.classList.add('open');
+}
+
+// ============================================================================
+// 4. NAVIGATION & RENDER ROUTER
+// ============================================================================
+function openView(v) {
+  state.view = v;
+  saveState();
+  render();
+  toggleSidebar(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function openLesson(id) {
+  state.view = 'lesson';
+  state.lessonId = id;
+  state.lessonTab = 'theory';
+  saveState();
+  render();
+  toggleSidebar(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function openLessonTab(id, tab) {
+  state.view = 'lesson';
+  state.lessonId = id;
+  state.lessonTab = tab;
+  saveState();
+  render();
+  toggleSidebar(false);
+}
+function render() {
+  if (state.view === 'dashboard') renderDashboard();
+  else if (state.view === 'lesson') renderLesson();
+  else if (state.view === 'exam') renderExamView();
+  else if (state.view === 'lab') renderLabView();
+}
+
+// ============================================================================
+// 5. DASHBOARD VIEW
+// ============================================================================
+function renderDashboard() {
+  const doneCount = state.completedLessons.length;
+  let totalRight = 0, totalAnswered = 0;
+  ALL_QUESTIONS.forEach(q => {
+    if (state.answers[q.id] !== undefined) {
+      totalAnswered++;
+      if (state.answers[q.id] === q.answer) totalRight++;
+    }
+  });
+
+  const barsHtml = LESSONS.map(l => {
+    const right = l.quiz.filter(q => state.answers[q.id] === q.answer).length;
+    const pct = Math.round((right / 12) * 100);
+    return `
+      <div class="bar-row" style="cursor:pointer;" onclick="openLessonTab(${l.id},'quiz')">
+        <div class="bar-label">Bài ${l.code}: ${l.short}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-val">${right}/12</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('viewport').innerHTML = `
+    <div class="hero-banner">
+      <span class="hero-tag">NỀN TẢNG HỌC TẬP CHUYÊN SÂU • OFFLINE 100%</span>
+      <div class="hero-title">Dịch tễ học Nâng cao &amp; Dịch tễ học Thực địa Trung hạn</div>
+      <div class="hero-sub">Định hướng Vietnam FETP Intermediate &amp; Trường Đại học Y Hà Nội • 10 Chuyên đề • 120 Câu trắc nghiệm 3 cấp độ • Phòng Lab 3-trong-1</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <button class="btn btn-orange" onclick="openLesson(1)">📖 Bắt đầu học từ Bài 1</button>
+        <button class="btn btn-primary" onclick="openView('exam')">🎯 Tạo đề thi thử (120 câu)</button>
+        <button class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);" onclick="openView('lab')">🧮 Mở Phòng Lab Tính toán</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="card" style="margin:0;">
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Bài học hoàn thành</div>
+        <div style="font-size:26px;font-weight:800;color:var(--teal);margin-top:4px;">${doneCount} / 10</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Trắc nghiệm trả lời đúng</div>
+        <div style="font-size:26px;font-weight:800;color:var(--orange);margin-top:4px;">${totalRight} / 120</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Đã làm / Tổng ngân hàng</div>
+        <div style="font-size:26px;font-weight:800;margin-top:4px;">${totalAnswered} / 120</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <div style="font-size:12px;color:var(--text-muted);font-weight:600;">Câu đánh dấu xem lại</div>
+        <div style="font-size:26px;font-weight:800;color:var(--amber);margin-top:4px;">${state.bookmarks.length}</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <h3 style="font-size:16px;font-weight:800;">Biểu đồ Điểm số Trắc nghiệm theo 10 Chuyên đề</h3>
+        <span style="font-size:12px;color:var(--text-muted);">Bấm vào từng thanh để luyện ngay bài đó</span>
+      </div>
+      ${barsHtml}
+    </div>
+  `;
+}
+
+// ============================================================================
+// 6. LESSON VIEW (4 TABS + 12-QUESTION QUIZ ENGINE)
+// ============================================================================
+function renderLesson() {
+  const l = LESSONS.find(x => x.id === state.lessonId) || LESSONS[0];
+  const isDone = state.completedLessons.includes(l.id);
+  const tabs = [
+    { id: 'theory', label: '1. Lý thuyết cốt lõi' },
+    { id: 'notes', label: '2. Ghi chú & Điểm tránh' },
+    { id: 'quiz', label: '3. Trắc nghiệm (12 câu)' },
+    { id: 'practice', label: '4. Bài tập Thực địa' }
+  ];
+
+  let body = '';
+  if (state.lessonTab === 'theory') body = l.theory;
+  else if (state.lessonTab === 'notes') body = l.notes;
+  else if (state.lessonTab === 'quiz') body = renderLessonQuiz(l);
+  else body = l.practice;
+
+  document.getElementById('viewport').innerHTML = `
+    <div class="hero-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="hero-tag">BÀI ${l.code} / 10</span>
+          <div class="hero-title">${l.title}</div>
+          <div class="hero-sub">📚 ${l.sources}</div>
+        </div>
+        <button class="btn no-print ${isDone ? 'btn-primary' : 'btn-outline'}" style="${isDone ? '' : 'background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.25);'}" onclick="toggleLessonDone(${l.id})">
+          ${isDone ? '✅ Đã hoàn thành' : '⬜ Đánh dấu hoàn thành'}
+        </button>
+      </div>
+    </div>
+
+    <div class="tabs no-print">
+      ${tabs.map(t => `<button class="tab-btn ${state.lessonTab === t.id ? 'active' : ''}" onclick="state.lessonTab='${t.id}'; renderLesson();">${t.label}</button>`).join('')}
+    </div>
+
+    <div>${body}</div>
+
+    <div class="no-print" style="display:flex;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+      ${l.id > 1 ? `<button class="btn btn-outline" onclick="openLesson(${l.id - 1})">← Bài ${l.id - 1}</button>` : '<div></div>'}
+      ${l.id < 10 ? `<button class="btn btn-navy" onclick="openLesson(${l.id + 1})">Bài ${l.id + 1} →</button>` : `<button class="btn btn-orange" onclick="openView('exam')">Vào Thi thử 120 câu →</button>`}
+    </div>
+  `;
+}
+
+function toggleLessonDone(id) {
+  const i = state.completedLessons.indexOf(id);
+  if (i === -1) { state.completedLessons.push(id); toast(`Đã hoàn thành Bài ${id}!`); }
+  else { state.completedLessons.splice(i, 1); toast(`Đã bỏ đánh dấu Bài ${id}.`); }
+  saveState();
+  renderLesson();
+}
+
+function renderLessonQuiz(l) {
+  const filtered = l.quiz.filter(q => {
+    if (state.quizFilter === 'all') return true;
+    if (state.quizFilter === 'unmastered') return state.answers[q.id] !== q.answer;
+    return q.level === state.quizFilter;
+  });
+
+  const isTest = state.quizMode === 'test';
+  const submitted = !!state.lessonTestSubmitted[l.id];
+  const rightCount = l.quiz.filter(q => state.answers[q.id] === q.answer).length;
+
+  return `
+    <div class="quiz-toolbar">
+      <div class="filter-group">
+        ${[
+          ['all', 'Tất cả (12)'],
+          ['advanced', 'Nâng cao (4)'],
+          ['upper', 'Trên nâng cao (4)'],
+          ['expert', 'Chuyên sâu (4)'],
+          ['unmastered', 'Chưa đúng']
+        ].map(([k, lbl]) => `<button class="pill ${state.quizFilter === k ? 'active' : ''}" onclick="state.quizFilter='${k}'; renderLesson();">${lbl}</button>`).join('')}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-sm ${!isTest ? 'btn-primary' : 'btn-outline'}" onclick="state.quizMode='practice'; renderLesson();">Chế độ Luyện tập</button>
+        <button class="btn btn-sm ${isTest ? 'btn-orange' : 'btn-outline'}" onclick="state.quizMode='test'; state.lessonTestSubmitted[${l.id}]=false; renderLesson();">Chế độ Kiểm tra</button>
+        ${isTest && !submitted ? `<button class="btn btn-sm btn-navy" onclick="state.lessonTestSubmitted[${l.id}]=true; renderLesson(); toast('Đã chấm điểm bài ${l.id}: ${rightCount}/12 câu đúng!');">Nộp bài (${l.quiz.filter(q=>state.answers[q.id]!==undefined).length}/12)</button>` : ''}
+      </div>
+    </div>
+
+    ${isTest && submitted ? `
+      <div class="box-core" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><strong>Kết quả kiểm tra Bài ${l.code}:</strong> Đúng <strong>${rightCount} / 12 câu</strong> (${Math.round(rightCount/12*100)}%).</div>
+        <button class="btn btn-sm btn-outline" onclick="resetLessonQuiz(${l.id})">Làm lại bài này</button>
+      </div>
+    ` : ''}
+
+    ${filtered.length === 0 ? `<div class="card" style="text-align:center;color:var(--text-muted);">Tuyệt vời! Bạn đã trả lời đúng tất cả các câu trong bộ lọc này.</div>` : ''}
+
+    ${filtered.map((q, idx) => {
+      const chosen = state.answers[q.id];
+      const showFeedback = (!isTest && chosen !== undefined) || (isTest && submitted);
+      const bookmarked = state.bookmarks.includes(q.id);
+      return `
+        <div class="q-card">
+          <div class="q-head">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:12.5px;color:var(--text-muted);">${q.id}</strong>
+              <span class="badge badge-${q.level}">${LEVEL_LABEL[q.level]}</span>
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="toggleBookmark('${q.id}')" title="Đánh dấu xem lại">
+              ${bookmarked ? '🔖 Đã lưu' : '🏷️ Xem lại'}
+            </button>
+          </div>
+          <div class="q-text">${q.q}</div>
+          <div>
+            ${q.options.map((opt, oi) => {
+              let cls = '';
+              if (showFeedback) {
+                if (oi === q.answer) cls = 'correct';
+                else if (oi === chosen) cls = 'wrong';
+              } else if (oi === chosen) {
+                cls = 'selected';
+              }
+              return `
+                <button class="opt-btn ${cls}" onclick="pickAnswer('${q.id}', ${oi})">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong><span>${opt}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${showFeedback ? `
+            <div class="explain-box ${chosen === q.answer ? 'ok' : 'err'}">
+              <div style="font-weight:700;margin-bottom:4px;">${chosen === q.answer ? '✅ Chính xác!' : '❌ Chưa chính xác — Đáp án đúng: ' + String.fromCharCode(65 + q.answer)}</div>
+              <div>${q.explain}</div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function pickAnswer(qId, oi) {
+  state.answers[qId] = oi;
+  saveState();
+  renderLesson();
+}
+function toggleBookmark(qId) {
+  const i = state.bookmarks.indexOf(qId);
+  if (i === -1) { state.bookmarks.push(qId); toast('Đã đánh dấu câu hỏi để xem lại.'); }
+  else { state.bookmarks.splice(i, 1); toast('Đã bỏ đánh dấu.'); }
+  saveState();
+  renderLesson();
+}
+function resetLessonQuiz(lessonId) {
+  const l = LESSONS.find(x => x.id === lessonId);
+  if (l) l.quiz.forEach(q => delete state.answers[q.id]);
+  state.lessonTestSubmitted[lessonId] = false;
+  saveState();
+  renderLesson();
+}
+function checkPr(inputId, target, tol, solId) {
+  const val = parseFloat(document.getElementById(inputId).value);
+  document.getElementById(solId).style.display = 'block';
+  if (isNaN(val)) { toast('Hãy nhập một giá trị số để kiểm tra!', 'warn'); return; }
+  if (Math.abs(val - target) <= tol) toast('Chính xác! Đối chiếu thêm lời giải chi tiết bên dưới.');
+  else toast(`Đáp án chuẩn là ${target}. Xem lời giải chi tiết bên dưới!`, 'warn');
+}
+function toggleId(id) {
+  const el = document.getElementById(id);
+  el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+}
+
+// ============================================================================
+// 7. MOCK EXAM BUILDER (120 QUESTIONS)
+// ============================================================================
+let exam = {
+  phase: 'config', // 'config' | 'running' | 'result'
+  selectedLessons: [1,2,3,4,5,6,7,8,9,10],
+  levelFilter: 'all', // 'all' | 'advanced' | 'upper' | 'expert' | 'wrong_bookmarked'
+  count: 20,
+  questions: [], // [{ ...q, shuffledOpts, newAnswer }]
+  answers: {}, // { idx: optIdx }
+  flagged: [],
+  secLeft: 1200,
+  timer: null
+};
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getExamPool() {
+  return ALL_QUESTIONS.filter(q => {
+    if (!exam.selectedLessons.includes(q.lessonId)) return false;
+    if (exam.levelFilter === 'all') return true;
+    if (exam.levelFilter === 'wrong_bookmarked') {
+      return (state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer) || state.bookmarks.includes(q.id);
+    }
+    return q.level === exam.levelFilter;
+  });
+}
+
+function startCustomExam(customPool = null) {
+  const pool = customPool || getExamPool();
+  if (pool.length === 0) { toast('Không có câu hỏi nào khớp bộ lọc đã chọn!', 'warn'); return; }
+  const picked = shuffleArr(pool).slice(0, exam.count === 999 ? pool.length : Math.min(exam.count, pool.length));
+
+  // Shuffle options A/B/C/D for every question
+  exam.questions = picked.map(q => {
+    const pairs = q.options.map((text, idx) => ({ text, isAns: idx === q.answer }));
+    const sh = shuffleArr(pairs);
+    return { ...q, shuffledOpts: sh.map(p => p.text), newAnswer: sh.findIndex(p => p.isAns) };
+  });
+  exam.answers = {};
+  exam.flagged = [];
+  exam.phase = 'running';
+  exam.secLeft = exam.questions.length * 60;
+  if (exam.timer) clearInterval(exam.timer);
+  exam.timer = setInterval(() => {
+    if (exam.phase !== 'running') return;
+    exam.secLeft--;
+    const tEl = document.getElementById('ex-timer');
+    if (tEl) tEl.textContent = fmtTime(exam.secLeft);
+    if (exam.secLeft <= 0) finishExam();
+  }, 1000);
+  renderExamView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function fmtTime(s) {
+  const m = Math.floor(Math.max(0, s) / 60);
+  const sec = Math.max(0, s) % 60;
+  return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+}
+
+function finishExam() {
+  exam.phase = 'result';
+  if (exam.timer) clearInterval(exam.timer);
+  // Sync results back to global state.answers
+  exam.questions.forEach((q, idx) => {
+    if (exam.answers[idx] !== undefined) {
+      const chosenText = q.shuffledOpts[exam.answers[idx]];
+      const origIdx = q.options.indexOf(chosenText);
+      if (origIdx !== -1) state.answers[q.id] = origIdx;
+    }
+  });
+  saveState();
+  renderExamView();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderExamView() {
+  const vp = document.getElementById('viewport');
+  if (exam.phase === 'config') {
+    const poolSize = getExamPool().length;
+    vp.innerHTML = `
+      <div class="hero-banner">
+        <span class="hero-tag">MOCK EXAM BUILDER • 120 CÂU HỎI</span>
+        <div class="hero-title">Ngân hàng Trắc nghiệm &amp; Thi thử Tùy chỉnh</div>
+        <div class="hero-sub">Tự động xáo trộn câu hỏi &amp; thứ tự đáp án A/B/C/D • Thống kê chi tiết theo bài học và cấp độ khó</div>
+      </div>
+      <div class="card prose">
+        <h3>1. Chọn phạm vi bài học</h3>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button class="btn btn-sm btn-outline" onclick="exam.selectedLessons=[1,2,3,4,5,6,7,8,9,10]; renderExamView();">Chọn tất cả 10 bài</button>
+          <button class="btn btn-sm btn-outline" onclick="exam.selectedLessons=[]; renderExamView();">Bỏ chọn hết</button>
+        </div>
+        <div class="grid-2" style="gap:8px;margin-bottom:16px;">
+          ${LESSONS.map(l => {
+            const chk = exam.selectedLessons.includes(l.id);
+            return `<label style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;">
+              <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleExamLesson(${l.id})" />
+              <span><strong>Bài ${l.code}:</strong> ${l.short}</span>
+            </label>`;
+          }).join('')}
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>2. Chọn mức độ khó</h3>
+            <select style="width:100%;" onchange="exam.levelFilter=this.value; renderExamView();">
+              <option value="all" ${exam.levelFilter==='all'?'selected':''}>Tất cả các mức độ (120 câu)</option>
+              <option value="advanced" ${exam.levelFilter==='advanced'?'selected':''}>Chỉ mức Nâng cao (40 câu)</option>
+              <option value="upper" ${exam.levelFilter==='upper'?'selected':''}>Chỉ mức Trên mức nâng cao (40 câu)</option>
+              <option value="expert" ${exam.levelFilter==='expert'?'selected':''}>Chỉ mức Chuyên sâu / Phản biện (40 câu)</option>
+              <option value="wrong_bookmarked" ${exam.levelFilter==='wrong_bookmarked'?'selected':''}>Chỉ các câu từng làm sai / đã đánh dấu</option>
+            </select>
+          </div>
+          <div>
+            <h3>3. Số lượng câu hỏi &amp; Thời gian</h3>
+            <select style="width:100%;" onchange="exam.count=parseInt(this.value); renderExamView();">
+              <option value="20" ${exam.count===20?'selected':''}>20 câu (20 phút)</option>
+              <option value="40" ${exam.count===40?'selected':''}>40 câu (40 phút)</option>
+              <option value="60" ${exam.count===60?'selected':''}>60 câu (60 phút)</option>
+              <option value="999" ${exam.count===999?'selected':''}>Toàn bộ số câu đã lọc (tối đa 120 câu)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="font-size:14px;">Kho câu hỏi khả dụng theo bộ lọc: <strong style="color:var(--teal);">${poolSize} câu</strong></div>
+          <button class="btn btn-orange" onclick="startCustomExam()">🚀 Bắt đầu làm bài thi</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (exam.phase === 'running') {
+    const answeredCnt = Object.keys(exam.answers).length;
+    vp.innerHTML = `
+      <div class="card" style="position:sticky;top:64px;z-index:15;padding:12px 16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div style="font-weight:800;font-size:15px;">⏱️ Còn lại: <span id="ex-timer" style="color:var(--orange);">${fmtTime(exam.secLeft)}</span></div>
+          <div style="font-size:13px;">Đã chọn: <strong>${answeredCnt} / ${exam.questions.length}</strong></div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-sm btn-outline" onclick="if(exam.timer)clearInterval(exam.timer); exam.phase='config'; renderExamView();">Hủy</button>
+            <button class="btn btn-sm btn-primary" onclick="finishExam()">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </div>
+        <div class="nav-grid">
+          ${exam.questions.map((_, i) => {
+            const cls = (exam.answers[i] !== undefined ? 'answered ' : '') + (exam.flagged.includes(i) ? 'flagged' : '');
+            return `<button class="nav-cell ${cls}" onclick="document.getElementById('ex-q-${i}').scrollIntoView({behavior:'smooth',block:'center'})">${i+1}</button>`;
+          }).join('')}
+        </div>
+      </div>
+
+      ${exam.questions.map((q, i) => `
+        <div id="ex-q-${i}" class="q-card">
+          <div class="q-head">
+            <div><strong>Câu ${i+1}</strong> • Bài ${q.lessonCode} <span class="badge badge-${q.level}" style="margin-left:6px;">${LEVEL_LABEL[q.level]}</span></div>
+            <button class="btn btn-sm btn-outline" onclick="toggleExamFlag(${i})">${exam.flagged.includes(i) ? '🚩 Đã cắm cờ' : '🏳️ Cắm cờ'}</button>
+          </div>
+          <div class="q-text">${q.q}</div>
+          ${q.shuffledOpts.map((opt, oi) => `
+            <button class="opt-btn ${exam.answers[i] === oi ? 'selected' : ''}" onclick="exam.answers[${i}]=${oi}; renderExamView();">
+              <strong>${String.fromCharCode(65+oi)}.</strong><span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+      `).join('')}
+    `;
+    return;
+  }
+
+  // RESULT PHASE
+  let right = 0;
+  const byLesson = {}, byLevel = { advanced:{r:0,t:0}, upper:{r:0,t:0}, expert:{r:0,t:0} };
+  const wrongPool = [];
+  exam.questions.forEach((q, i) => {
+    const ok = exam.answers[i] === q.newAnswer;
+    if (ok) right++; else wrongPool.push(q);
+    if (!byLesson[q.lessonId]) byLesson[q.lessonId] = { code: q.lessonCode, short: q.lessonShort, r: 0, t: 0 };
+    byLesson[q.lessonId].t++; if (ok) byLesson[q.lessonId].r++;
+    byLevel[q.level].t++; if (ok) byLevel[q.level].r++;
+  });
+  const pct = Math.round((right / exam.questions.length) * 100);
+  const rank = pct >= 90 ? 'Xuất sắc (Chuẩn Chuyên gia FETP)' : pct >= 75 ? 'Khá Giỏi' : pct >= 55 ? 'Đạt yêu cầu' : 'Cần ôn tập sâu thêm';
+
+  vp.innerHTML = `
+    <div class="hero-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="hero-tag">KẾT QUẢ BÀI THI THỬ</span>
+          <div class="hero-title">${right} / ${exam.questions.length} câu đúng (${pct}%) — ${rank}</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${wrongPool.length > 0 ? `<button class="btn btn-orange" onclick="startCustomExam(exam.questions.filter((q,i)=>exam.answers[i]!==q.newAnswer))">🔁 Làm lại ${wrongPool.length} câu sai</button>` : ''}
+          <button class="btn btn-primary" onclick="exam.phase='config'; renderExamView();">Tạo đề mới</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Thống kê theo Cấp độ khó</h3>
+        ${['advanced','upper','expert'].map(lv => {
+          const d = byLevel[lv];
+          if (!d.t) return '';
+          return `<div class="bar-row"><div class="bar-label" style="width:140px;">${LEVEL_LABEL[lv]}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(d.r/d.t*100)}%"></div></div><div class="bar-val">${d.r}/${d.t}</div></div>`;
+        }).join('')}
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Thống kê theo Bài học</h3>
+        ${Object.values(byLesson).map(b => `
+          <div class="bar-row"><div class="bar-label" style="width:160px;">Bài ${b.code}: ${b.short}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(b.r/b.t*100)}%"></div></div><div class="bar-val">${b.r}/${b.t}</div></div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:800;margin-bottom:12px;">Xem lại lời giải chi tiết</h3>
+      ${exam.questions.map((q, i) => {
+        const chosen = exam.answers[i];
+        const ok = chosen === q.newAnswer;
+        return `
+          <div class="q-card" style="box-shadow:none;">
+            <div class="q-head">
+              <div><strong>Câu ${i+1}</strong> • Bài ${q.lessonCode} <span class="badge badge-${q.level}">${LEVEL_LABEL[q.level]}</span></div>
+              <strong style="color:${ok?'var(--teal)':'var(--red)'};">${ok ? '✅ Đúng' : '❌ Sai'}</strong>
+            </div>
+            <div class="q-text">${q.q}</div>
+            ${q.shuffledOpts.map((opt, oi) => {
+              let cls = '';
+              if (oi === q.newAnswer) cls = 'correct';
+              else if (oi === chosen) cls = 'wrong';
+              return `<div class="opt-btn ${cls}" style="cursor:default;"><strong>${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></div>`;
+            }).join('')}
+            <div class="explain-box ${ok?'ok':'err'}"><strong>Giải thích:</strong> ${q.explain}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function toggleExamLesson(id) {
+  const i = exam.selectedLessons.indexOf(id);
+  if (i === -1) exam.selectedLessons.push(id);
+  else exam.selectedLessons.splice(i, 1);
+  renderExamView();
+}
+function toggleExamFlag(i) {
+  const idx = exam.flagged.indexOf(i);
+  if (idx === -1) exam.flagged.push(i); else exam.flagged.splice(idx, 1);
+  renderExamView();
+}
+
+// ============================================================================
+// 8. EPIDEMIOLOGY LAB (3-IN-1 CALCULATOR)
+// ============================================================================
+let labTab = '2x2';
+
+function renderLabView() {
+  document.getElementById('viewport').innerHTML = `
+    <div class="hero-banner">
+      <span class="hero-tag">PHÒNG LAB THỰC HÀNH DỊCH TỄ HỌC</span>
+      <div class="hero-title">Bộ Công cụ Tính toán Dịch tễ học (3-trong-1)</div>
+      <div class="hero-sub">Bảng 2×2 &amp; Tác động SKCĐ • Phân tích Phân tầng &amp; EMM (Mantel–Haenszel) • Sàng lọc, Bayes &amp; Phối hợp 2 Test</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn ${labTab==='2x2'?'active':''}" onclick="labTab='2x2'; renderLabView();">1. Bảng 2×2 &amp; Tác động SKCĐ</button>
+      <button class="tab-btn ${labTab==='strat'?'active':''}" onclick="labTab='strat'; renderLabView();">2. Phân tầng &amp; EMM (MH)</button>
+      <button class="tab-btn ${labTab==='bayes'?'active':''}" onclick="labTab='bayes'; renderLabView();">3. Sàng lọc &amp; Bayes</button>
+    </div>
+    <div id="lab-content"></div>
+  `;
+  if (labTab === '2x2') renderLab2x2();
+  else if (labTab === 'strat') renderLabStrat();
+  else renderLabBayes();
+}
+
+function renderLab2x2() {
+  document.getElementById('lab-content').innerHTML = `
+    <div class="card">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">NẠP NHANH 5 BỘ DỮ LIỆU THẬT (1-CLICK):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">
+        <button class="btn btn-sm btn-outline" onclick="set2x2(43,11,3,18)">1. Oswego (Kem va-ni)</button>
+        <button class="btn btn-sm btn-outline" onclick="set2x2(18,890,154,4454)">2. Rakai (Cắt BQĐ &amp; HIV)</button>
+        <button class="btn btn-sm btn-outline" onclick="set2x2(100,89,811,2340)">3. NHANES I (Tiểu đường)</button>
+        <button class="btn btn-sm btn-outline" onclick="set2x2(610,110,652,68)">4. NEJM 1999 (Thông tim)</button>
+        <button class="btn btn-sm btn-outline" onclick="set2x2(320,399680,120,599880)">5. ĐH Y Huế (Hóa chất)</button>
+      </div>
+      <div class="table-wrap" style="max-width:520px;margin-bottom:14px;">
+        <table class="epi-table">
+          <thead><tr><th></th><th>Bệnh (+)</th><th>Không bệnh (−)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Phơi nhiễm (+)</strong></td><td><input id="l-a" type="number" value="43" oninput="calc2x2()" style="width:100%"/></td><td><input id="l-b" type="number" value="11" oninput="calc2x2()" style="width:100%"/></td></tr>
+            <tr><td><strong>Không PN (−)</strong></td><td><input id="l-c" type="number" value="3" oninput="calc2x2()" style="width:100%"/></td><td><input id="l-d" type="number" value="18" oninput="calc2x2()" style="width:100%"/></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="out-2x2"></div>
+    </div>
+  `;
+  calc2x2();
+}
+function set2x2(a,b,c,d) {
+  ['a','b','c','d'].forEach((k,i) => document.getElementById('l-'+k).value = [a,b,c,d][i]);
+  calc2x2();
+}
+function pApprox(x) {
+  if (x >= 10.83) return '< 0,001';
+  if (x >= 6.63) return '< 0,01';
+  if (x >= 3.84) return '< 0,05';
+  return '≥ 0,05';
+}
+function calc2x2() {
+  const a=+document.getElementById('l-a').value||0, b=+document.getElementById('l-b').value||0;
+  const c=+document.getElementById('l-c').value||0, d=+document.getElementById('l-d').value||0;
+  const n1=a+b, n0=c+d, m1=a+c, m0=b+d, N=n1+n0;
+  if (n1<=0 || n0<=0) return;
+  const r1=a/n1, r0=c/n0, rp=m1/N;
+  const rr = r0>0 ? r1/r0 : Infinity;
+  const or = (b*c)>0 ? (a*d)/(b*c) : Infinity;
+  const seRR = (a>0&&c>0) ? Math.sqrt(1/a - 1/n1 + 1/c - 1/n0) : NaN;
+  const seOR = (a>0&&b>0&&c>0&&d>0) ? Math.sqrt(1/a+1/b+1/c+1/d) : NaN;
+  const rrLo = isFinite(seRR) ? Math.exp(Math.log(rr)-1.96*seRR) : NaN;
+  const rrHi = isFinite(seRR) ? Math.exp(Math.log(rr)+1.96*seRR) : NaN;
+  const orLo = isFinite(seOR) ? Math.exp(Math.log(or)-1.96*seOR) : NaN;
+  const orHi = isFinite(seOR) ? Math.exp(Math.log(or)+1.96*seOR) : NaN;
+  const rd = r1 - r0, par = rp - r0;
+  const afe = rr>1 ? (rr-1)/rr*100 : 0;
+  const paf = rp>0 && rr>1 ? (rp-r0)/rp*100 : 0;
+  const ve = rr<1 ? (1-rr)*100 : 0;
+  const num = a*d - b*c;
+  const chi2 = (m1*m0*n1*n0)>0 ? (N*num*num)/(m1*m0*n1*n0) : 0;
+  const chi2Y = (m1*m0*n1*n0)>0 ? (N*Math.pow(Math.max(0,Math.abs(num)-N/2),2))/(m1*m0*n1*n0) : 0;
+  const fmt = v => isFinite(v) ? v.toFixed(2) : '—';
+  const warnOR = (r1 > 0.1 || r0 > 0.1) ? `<div class="box-avoid" style="margin-top:12px;">⚠️ <strong>Cảnh báo giả định bệnh hiếm:</strong> Tỷ lệ kết cục vượt quá 10% (I<sub>e</sub>=${(r1*100).toFixed(1)}%, I<sub>u</sub>=${(r0*100).toFixed(1)}%) → <strong>OR (${fmt(or)}) đang phóng đại xa 1 hơn so với RR (${fmt(rr)})!</strong></div>` : '';
+
+  document.getElementById('out-2x2').innerHTML = `
+    <div class="grid-3">
+      <div class="box-core" style="margin:0;"><div style="font-size:12px;">RR &amp; 95% CI</div><div style="font-size:18px;font-weight:800;">${fmt(rr)} <span style="font-size:12px;font-weight:400;">(${fmt(rrLo)}–${fmt(rrHi)})</span></div></div>
+      <div class="box-note" style="margin:0;"><div style="font-size:12px;">OR &amp; 95% CI Woolf</div><div style="font-size:18px;font-weight:800;">${fmt(or)} <span style="font-size:12px;font-weight:400;">(${fmt(orLo)}–${fmt(orHi)})</span></div></div>
+      <div class="box-adv" style="margin:0;"><div style="font-size:12px;">Chi-square (Chưa HC / Yates)</div><div style="font-size:15px;font-weight:800;">χ² = ${chi2.toFixed(2)} (Yates: ${chi2Y.toFixed(2)}) • p ${pApprox(chi2)}</div></div>
+    </div>
+    <div class="grid-3" style="margin-top:12px;">
+      <div class="card" style="margin:0;padding:12px;"><div style="font-size:12px;color:var(--text-muted);">I<sub>e</sub> vs I<sub>u</sub></div><strong>${(r1*100).toFixed(2)}% vs ${(r0*100).toFixed(2)}%</strong></div>
+      <div class="card" style="margin:0;padding:12px;"><div style="font-size:12px;color:var(--text-muted);">RD (AR) &amp; PAR</div><strong>RD: ${(rd*100).toFixed(2)}% | PAR: ${(par*100).toFixed(2)}%</strong></div>
+      <div class="card" style="margin:0;padding:12px;"><div style="font-size:12px;color:var(--text-muted);">${rr<1?'Hiệu lực vắc-xin (VE)':'AF_e &amp; PAF'}</div><strong>${rr<1?`VE = ${ve.toFixed(1)}%`:`AF_e = ${afe.toFixed(1)}% | PAF = ${paf.toFixed(1)}%`}</strong></div>
+    </div>
+    ${warnOR}
+  `;
+}
+
+function renderLabStrat() {
+  document.getElementById('lab-content').innerHTML = `
+    <div class="card">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">NẠP NHANH 3 BỘ DỮ LIỆU THẬT:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <button class="btn btn-sm btn-outline" onclick="setStrat(3,17,1,9, 9,1,17,3)">1. Thuốc A &amp; Giai đoạn bệnh (Simpson)</button>
+        <button class="btn btn-sm btn-outline" onclick="setStrat(8,16,22,44, 63,36,7,4)">2. Cồn–NMCT–Hút thuốc (Nhiễu 100%)</button>
+        <button class="btn btn-sm btn-outline" onclick="setStrat(10,90,25,75, 42,58,40,60)">3. Minh họa EMM (Nam vs Nữ)</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card" style="margin:0;padding:12px;">
+          <strong style="color:var(--teal);font-size:13px;">Tầng 1 (Z = 0)</strong>
+          <div class="grid-2" style="gap:8px;margin-top:8px;">
+            <label style="font-size:12px;">a₁ <input id="st-a1" type="number" value="3" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">b₁ <input id="st-b1" type="number" value="17" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">c₁ <input id="st-c1" type="number" value="1" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">d₁ <input id="st-d1" type="number" value="9" oninput="calcStrat()" style="width:100%"/></label>
+          </div>
+        </div>
+        <div class="card" style="margin:0;padding:12px;">
+          <strong style="color:var(--orange);font-size:13px;">Tầng 2 (Z = 1)</strong>
+          <div class="grid-2" style="gap:8px;margin-top:8px;">
+            <label style="font-size:12px;">a₂ <input id="st-a2" type="number" value="9" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">b₂ <input id="st-b2" type="number" value="1" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">c₂ <input id="st-c2" type="number" value="17" oninput="calcStrat()" style="width:100%"/></label>
+            <label style="font-size:12px;">d₂ <input id="st-d2" type="number" value="3" oninput="calcStrat()" style="width:100%"/></label>
+          </div>
+        </div>
+      </div>
+      <div id="out-strat"></div>
+    </div>
+  `;
+  calcStrat();
+}
+function setStrat(a1,b1,c1,d1,a2,b2,c2,d2) {
+  ['a1','b1','c1','d1','a2','b2','c2','d2'].forEach((k,i) => document.getElementById('st-'+k).value = [a1,b1,c1,d1,a2,b2,c2,d2][i]);
+  calcStrat();
+}
+function calcStrat() {
+  const g = k => +document.getElementById('st-'+k).value||0;
+  const a1=g('a1'),b1=g('b1'),c1=g('c1'),d1=g('d1'),a2=g('a2'),b2=g('b2'),c2=g('c2'),d2=g('d2');
+  const n11=a1+b1,n01=c1+d1,N1=n11+n01, n12=a2+b2,n02=c2+d2,N2=n12+n02;
+  if (N1<=0||N2<=0) return;
+  const rr1 = (a1/n11)/(c1/n01), rr2 = (a2/n12)/(c2/n02);
+  const rrC = ((a1+a2)/(n11+n12))/((c1+c2)/(n01+n02));
+  const rrMH = ((a1*n01/N1)+(a2*n02/N2))/((c1*n11/N1)+(c2*n12/N2));
+  const or1 = (a1*d1)/(b1*c1), or2 = (a2*d2)/(b2*c2);
+  const orC = ((a1+a2)*(d1+d2))/((b1+b2)*(c1+c2));
+  const orMH = ((a1*d1/N1)+(a2*d2/N2))/((b1*c1/N1)+(b2*c2/N2));
+  const pctRR = Math.abs(rrC - rrMH)/rrMH*100;
+  const ratioRR = Math.max(rr1/rr2, rr2/rr1);
+  const simpson = (rrC < 1 && rr1 > 1 && rr2 > 1) || (rrC > 1 && rr1 < 1 && rr2 < 1);
+  let msg = '';
+  if (simpson) msg = '🚨 <strong>NGHỊCH LÝ SIMPSON!</strong> Hướng mối liên quan đảo ngược hoàn toàn giữa bảng thô và từng tầng → Nhiễu cực mạnh, báo cáo ước lượng MH!';
+  else if (ratioRR >= 1.5) msg = '🔬 <strong>Nghi ngờ có Biến đổi hiệu ứng (EMM)</strong> (RR hai tầng chênh nhau ≥ 1,5 lần) → Không nên gộp MH, hãy báo cáo riêng từng tầng!';
+  else if (pctRR >= 10) msg = `📌 <strong>Có yếu tố gây nhiễu (Confounding)</strong> (chênh lệch thô vs MH = ${pctRR.toFixed(1)}% ≥ 10%) → Báo cáo ước lượng Mantel–Haenszel!`;
+  else msg = '✅ Không thấy bằng chứng rõ về EMM hay Nhiễu (< 10%).';
+
+  document.getElementById('out-strat').innerHTML = `
+    <div class="grid-4" style="margin-bottom:12px;">
+      <div class="card" style="margin:0;padding:10px;"><div style="font-size:11px;color:var(--text-muted);">Thô (Crude)</div><strong>RR=${rrC.toFixed(2)} | OR=${orC.toFixed(2)}</strong></div>
+      <div class="card" style="margin:0;padding:10px;"><div style="font-size:11px;color:var(--teal);">Tầng 1</div><strong>RR=${rr1.toFixed(2)} | OR=${or1.toFixed(2)}</strong></div>
+      <div class="card" style="margin:0;padding:10px;"><div style="font-size:11px;color:var(--orange);">Tầng 2</div><strong>RR=${rr2.toFixed(2)} | OR=${or2.toFixed(2)}</strong></div>
+      <div class="card" style="margin:0;padding:10px;"><div style="font-size:11px;color:var(--purple);">Mantel–Haenszel</div><strong>RR=${rrMH.toFixed(2)} | OR=${orMH.toFixed(2)}</strong></div>
+    </div>
+    <div class="box-note" style="margin:0;">${msg}</div>
+  `;
+}
+
+function renderLabBayes() {
+  document.getElementById('lab-content').innerHTML = `
+    <div class="card">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">MẪU CHUẨN FETP (100.000 DÂN):</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+        <button class="btn btn-sm btn-outline" onclick="setBayes(95,95,1,100000)">1. Gốc (p=1%, Se=95%, Sp=95%)</button>
+        <button class="btn btn-sm btn-outline" onclick="setBayes(95,99,1,100000)">2. Tăng Sp=99%</button>
+        <button class="btn btn-sm btn-outline" onclick="setBayes(95,95,5,100000)">3. Tăng p=5%</button>
+      </div>
+      <div class="grid-4" style="margin-bottom:14px;">
+        <label style="font-size:12px;">Se (%) <input id="by-se" type="number" step="0.1" value="95" oninput="calcBayes()" style="width:100%"/></label>
+        <label style="font-size:12px;">Sp (%) <input id="by-sp" type="number" step="0.1" value="95" oninput="calcBayes()" style="width:100%"/></label>
+        <label style="font-size:12px;">Hiện mắc p (%) <input id="by-p" type="number" step="0.1" value="1" oninput="calcBayes()" style="width:100%"/></label>
+        <label style="font-size:12px;">Quần thể N <input id="by-n" type="number" value="100000" oninput="calcBayes()" style="width:100%"/></label>
+      </div>
+      <div id="out-bayes"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:800;margin-bottom:10px;">Phần B: Phối hợp 2 Test (Nối tiếp vs Song song)</h3>
+      <div class="grid-4" style="margin-bottom:12px;">
+        <label style="font-size:12px;">Se₁ (%) <input id="cb-se1" type="number" value="90" oninput="calcCombo()" style="width:100%"/></label>
+        <label style="font-size:12px;">Sp₁ (%) <input id="cb-sp1" type="number" value="80" oninput="calcCombo()" style="width:100%"/></label>
+        <label style="font-size:12px;">Se₂ (%) <input id="cb-se2" type="number" value="85" oninput="calcCombo()" style="width:100%"/></label>
+        <label style="font-size:12px;">Sp₂ (%) <input id="cb-sp2" type="number" value="95" oninput="calcCombo()" style="width:100%"/></label>
+      </div>
+      <div id="out-combo"></div>
+    </div>
+  `;
+  calcBayes(); calcCombo();
+}
+function setBayes(se,sp,p,n) {
+  document.getElementById('by-se').value=se; document.getElementById('by-sp').value=sp;
+  document.getElementById('by-p').value=p; document.getElementById('by-n').value=n;
+  calcBayes();
+}
+function calcBayes() {
+  const se=(+document.getElementById('by-se').value||0)/100, sp=(+document.getElementById('by-sp').value||0)/100;
+  const p=(+document.getElementById('by-p').value||0)/100, N=+document.getElementById('by-n').value||100000;
+  const TP=Math.round(N*p*se), FN=Math.round(N*p-TP), TN=Math.round(N*(1-p)*sp), FP=Math.round(N*(1-p)-TN);
+  const ppv=(TP+FP)>0?TP/(TP+FP)*100:0, npv=(TN+FN)>0?TN/(TN+FN)*100:0, vg=(TP+TN)/N*100;
+  document.getElementById('out-bayes').innerHTML = `
+    <div class="grid-3" style="margin-bottom:12px;">
+      <div class="box-core" style="margin:0;"><div style="font-size:12px;">PPV / NPV</div><strong style="font-size:17px;">PPV=${ppv.toFixed(1)}% | NPV=${npv.toFixed(2)}%</strong></div>
+      <div class="card" style="margin:0;padding:12px;"><div style="font-size:12px;color:var(--text-muted);">Bảng 2×2</div><strong>TP:${TP.toLocaleString()} | FP:${FP.toLocaleString()}<br/>FN:${FN.toLocaleString()} | TN:${TN.toLocaleString()}</strong></div>
+      <div class="card" style="margin:0;padding:12px;"><div style="font-size:12px;color:var(--text-muted);">Giá trị tổng quát (Vg)</div><strong style="font-size:17px;">${vg.toFixed(1)}%</strong></div>
+    </div>
+    <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Trong tổng số ca Dương tính (${(TP+FP).toLocaleString()} ca): Dương tính thật (${ppv.toFixed(1)}%) vs Dương tính giả (${(100-ppv).toFixed(1)}%)</div>
+    <div style="height:16px;border-radius:99px;overflow:hidden;display:flex;background:var(--red);">
+      <div style="width:${ppv}%;background:var(--teal);transition:width 0.3s;"></div>
+    </div>
+  `;
+}
+function calcCombo() {
+  const se1=(+document.getElementById('cb-se1').value||0)/100, sp1=(+document.getElementById('cb-sp1').value||0)/100;
+  const se2=(+document.getElementById('cb-se2').value||0)/100, sp2=(+document.getElementById('cb-sp2').value||0)/100;
+  const p=(+document.getElementById('by-p').value||1)/100;
+  const seS=se1*se2, spS=sp1+sp2-sp1*sp2;
+  const seP=se1+se2-se1*se2, spP=sp1*sp2;
+  const ppvS=(seS*p)/(seS*p+(1-spS)*(1-p))*100;
+  const ppvP=(seP*p)/(seP*p+(1-spP)*(1-p))*100;
+  document.getElementById('out-combo').innerHTML = `
+    <div class="grid-2">
+      <div class="box-note" style="margin:0;"><strong>Nối tiếp (Serial):</strong> Se = <strong>${(seS*100).toFixed(1)}%</strong> | Sp = <strong>${(spS*100).toFixed(1)}%</strong> | PPV(p=${(p*100).toFixed(1)}%) = <strong>${ppvS.toFixed(1)}%</strong></div>
+      <div class="box-core" style="margin:0;"><strong>Song song (Parallel):</strong> Se = <strong>${(seP*100).toFixed(1)}%</strong> | Sp = <strong>${(spP*100).toFixed(1)}%</strong> | PPV(p=${(p*100).toFixed(1)}%) = <strong>${ppvP.toFixed(1)}%</strong></div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// 9. INIT
+// ============================================================================
+window.onload = function () {
+  loadState();
+  updateSidebar();
+  render();
+};
+</script>
+</body>
+</html>
